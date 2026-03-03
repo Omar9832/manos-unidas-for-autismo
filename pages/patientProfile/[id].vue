@@ -267,7 +267,22 @@ interface ProgressReportFormData {
 	generalObservationsDate: string;
 }
 
-const access = useCookie("AccessPermission");
+const accessCookie = useCookie("AccessPermission");
+
+const access = computed(() => {
+	if (!accessCookie.value) return {};
+	// Only parse if it's a string
+	if (typeof accessCookie.value === "string") {
+		try {
+			return JSON.parse(accessCookie.value);
+		} catch {
+			// fallback if invalid JSON
+			return {};
+		}
+	}
+	// already an object
+	return accessCookie.value;
+});
 
 // Removed inline therapyTypes and objectivesByTherapy - now imported from composable
 
