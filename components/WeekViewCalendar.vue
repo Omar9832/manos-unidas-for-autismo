@@ -34,7 +34,7 @@
 			<div
 				v-for="day in 5"
 				:key="day"
-				class="border-smoky bg-pearl border-1 col-span-2 overflow-hidden"
+				class="border-smoky bg-pearl col-span-2 overflow-hidden border"
 			>
 				<div
 					v-for="(session, index) in thisWeekSessions[day - 1]"
@@ -132,19 +132,10 @@ async function fetchSessions() {
 }
 
 // 2d array holding the widths for each session that should be displayed. indexes correspond to thisWeekSessions
-const boxWidths: string[][] = computed(() => {
-	const result: string[][] = [];
-
-	for (let i = 0; i < 5; i++) {
-		result.push([]);
-		if (
-			thisWeekSessions.value != null ||
-			thisWeekSessions.value != undefined
-		) {
-			result[i] = getBoxWidths(thisWeekSessions.value[i]);
-		}
-	}
-	return result;
+const boxWidths = computed(() => {
+	return thisWeekSessions.value.map((daySessions) =>
+		getBoxWidths(daySessions)
+	);
 });
 
 const dayNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
