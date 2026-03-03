@@ -317,11 +317,9 @@ watch(
 			formData.value.phone = props.profile.phone || "";
 			formData.value.whatsApp = props.profile.whatsApp || "";
 			formData.value.contactPref = props.profile.contactPref || "";
+			formData.value.dob =
+				props.profile?.NonEmployee?.dob?.slice(0, 10) ?? "";
 
-			if (props.profile?.NonEmployee?.dob) {
-				formData.value.dob =
-					props.profile.NonEmployee.dob.split("T")[0];
-			}
 			if (props.profile?.NonEmployee?.gender) {
 				formData.value.gender = props.profile.NonEmployee.gender;
 			}
