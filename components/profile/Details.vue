@@ -1,19 +1,19 @@
 <template>
 	<section class="mb-6 rounded border p-4">
-		<h2 class="mb-2 text-xl font-semibold">Profile Details</h2>
+		<h2 class="mb-2 text-xl font-semibold">{{ $t("Profile Details") }}</h2>
 
 		<p v-for="field in profileFields" :key="field.label" class="mb-2">
-			<strong>{{ field.label }}:</strong>
-			{{ field.value || "—" }}
+			<strong>{{ $t(field.label) }}:</strong>
+			{{ field.value || $t("—") }}
 		</p>
 
 		<!-- Contact + address block for non-therapists -->
 		<template v-if="!can('THERAPIST')">
 			<p v-for="c in contactFields" :key="c.label" class="mb-2">
-				<strong>{{ c.label }}:</strong> {{ c.value || "—" }}
+				<strong>{{ $t(c.label) }}:</strong> {{ c.value || $t("—") }}
 			</p>
 			<div class="mb-2 mt-8">
-				<strong>Address:</strong>
+				<strong>{{ $t("Address") }}:</strong>
 				<div class="pl-12">
 					<div>
 						{{ nonEmployee?.streetNum }}
@@ -31,11 +31,11 @@
 		</template>
 
 		<p class="mb-2 mt-8">
-			<strong>Diagnosed?</strong>
+			<strong>{{ $t("Diagnosed?") }}</strong>
 			{{ patient?.diagnosed }}
 		</p>
 		<p v-if="!can('THERAPIST')" class="mb-2">
-			<strong>All Sessions Paid?</strong>
+			<strong>{{ $t("All Sessions Paid?") }}</strong>
 			{{ paid }}
 		</p>
 	</section>
@@ -52,6 +52,7 @@ const props = defineProps<{
 }>();
 
 const { can } = useAccess();
+const { t } = useI18n();
 
 const postCodeCity = computed(() => props.nonEmployee?.PostCodeCity ?? {});
 
@@ -74,7 +75,7 @@ const profileFields = computed(() => [
 	},
 	{ label: "Diagnosis", value: props.patient?.diagnosis },
 	{ label: "Record number", value: props.patient?.recordNumber },
-	{ label: "Sex", value: props.nonEmployee?.gender },
+	{ label: "Sex", value: formatGender(props.nonEmployee?.gender) },
 	{ label: "Medication", value: props.patient?.medication },
 	{ label: "Allergies", value: props.patient?.allergies },
 	{ label: "Diet", value: props.patient?.diet },
@@ -87,4 +88,22 @@ const contactFields = computed(() => [
 	{ label: "WhatsApp", value: props.profile.whatsApp },
 	{ label: "Contact Preference", value: props.profile.contactPreference },
 ]);
+
+function formatGender(genderValue?: string | null) {
+	if (!genderValue) return "";
+	const normalized = genderValue.trim().toLowerCase();
+	const map: Record<string, string> = {
+		male: "Male",
+		m: "Male",
+		female: "Female",
+		f: "Female",
+		other: "Other",
+		nonbinary: "Other",
+		"non-binary": "Other",
+		unspecified: "Prefer not to say",
+		unknown: "Prefer not to say",
+	};
+
+	return map[normalized] ? t(map[normalized]) : genderValue;
+}
 </script>

@@ -3,7 +3,7 @@
 		<!-- Header + Search -->
 		<div class="mb-4 flex items-center">
 			<h1 class="font-cormorant-garamond text-2xl font-bold">
-				View All Patients
+				{{ $t("View All Patients") }}
 			</h1>
 			<div
 				class="ml-4 flex flex-1 items-center overflow-hidden rounded border border-gray-300"
@@ -11,7 +11,7 @@
 				<input
 					v-model="searchQuery"
 					type="text"
-					placeholder="Search by name..."
+					:placeholder="$t('Search by name...')"
 					class="flex-1 px-3 py-2 focus:outline-none"
 				/>
 				<button class="px-3">
@@ -24,9 +24,9 @@
 		<table class="w-full table-auto border-collapse">
 			<thead class="bg-gray-100">
 				<tr>
-					<th class="px-4 py-2 text-left">Name</th>
-					<th class="px-4 py-2 text-left">Age</th>
-					<th class="px-4 py-2 text-left">Gender</th>
+					<th class="px-4 py-2 text-left">{{ $t("Name") }}</th>
+					<th class="px-4 py-2 text-left">{{ $t("Age") }}</th>
+					<th class="px-4 py-2 text-left">{{ $t("Gender") }}</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -37,12 +37,14 @@
 					@click="goToProfile(user.id)"
 				>
 					<td class="px-4 py-2">{{ user.name }}</td>
-					<td class="px-4 py-2">{{ user.age ?? "—" }}</td>
-					<td class="px-4 py-2">{{ user.gender || "—" }}</td>
+					<td class="px-4 py-2">{{ user.age ?? $t("—") }}</td>
+					<td class="px-4 py-2">
+						{{ formatGender(user.gender) || $t("—") }}
+					</td>
 				</tr>
 				<tr v-if="!filteredUsers.length" class="border-t">
 					<td colspan="3" class="px-4 py-2 text-center">
-						No patients found.
+						{{ $t("No patients found.") }}
 					</td>
 				</tr>
 			</tbody>
@@ -50,7 +52,7 @@
 
 		<!-- Error State -->
 		<div v-if="error" class="mt-4 text-red-600">
-			Failed to load patients.
+			{{ $t("Failed to load patients.") }}
 		</div>
 	</div>
 </template>
@@ -101,8 +103,28 @@ async function getUsers() {
 	}
 	return {
 		data: { value: [] },
-		error: "User not authorized to view patients",
+		error: useNuxtApp().$i18n.t("User not authorized to view patients"),
 	};
+}
+
+function formatGender(genderValue?: string | null) {
+	if (!genderValue) return "";
+
+	const normalized = genderValue.trim().toLowerCase();
+	const genderMap: Record<string, string> = {
+		male: "Male",
+		m: "Male",
+		female: "Female",
+		f: "Female",
+		other: "Other",
+		nonbinary: "Other",
+		"non-binary": "Other",
+		unspecified: "Prefer not to say",
+		unknown: "Prefer not to say",
+	};
+
+	const key = genderMap[normalized];
+	return key ? useNuxtApp().$i18n.t(key) : genderValue;
 }
 
 // Filter patients based on search query

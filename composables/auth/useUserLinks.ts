@@ -28,20 +28,23 @@ export function useUserLinks() {
 				legalRoutes.push({
 					to: "myProfile-id",
 					params: { id: userId.value },
-					label: "Profile",
+					label: "View Profile",
 				});
 		}
 		if (val[AP.PARENT]) {
-			legalRoutes.push({ to: "childSearch", label: "Children" });
+			legalRoutes.push({
+				to: "childSearch",
+				label: "View Children Profiles",
+			});
 		}
 		if (val[AP.STAFF]) {
 			legalRoutes.push({
 				to: "patient-patientSearch",
-				label: "Patients",
+				label: "View Patients",
 			});
 			legalRoutes.push({
 				to: "patient-viewContactForms",
-				label: "Review Forms",
+				label: "View New Contact Forms",
 			});
 		}
 		if (val[AP.ADMIN]) {

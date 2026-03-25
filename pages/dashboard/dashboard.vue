@@ -1,6 +1,6 @@
 <template>
 	<div class="flex items-center justify-center gap-16">
-		<h1>Placeholder Dashboard</h1>
+		<h1>{{ $t("Placeholder Dashboard") }}</h1>
 	</div>
 </template>
 

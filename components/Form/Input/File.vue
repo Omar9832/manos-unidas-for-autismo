@@ -1,7 +1,7 @@
 <template>
 	<div class="flex flex-col">
 		<label
-			>{{ fieldConfig.label
+			>{{ $t(fieldConfig.label)
 			}}<span v-if="fieldConfig.required" class="text-red-500"
 				>*</span
 			></label
@@ -28,7 +28,7 @@
 					class="btn w-1/10 cursor-pointer"
 					@click="removeFile(idx)"
 				>
-					X
+					{{ $t("Remove") }}
 				</button>
 			</div>
 		</div>

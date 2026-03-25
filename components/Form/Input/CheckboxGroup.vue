@@ -1,7 +1,7 @@
 <template>
 	<div class="flex flex-col">
 		<label
-			>{{ fieldConfig.label
+			>{{ $t(fieldConfig.label)
 			}}<span v-if="fieldConfig.required" class="text-red-500"
 				>*</span
 			></label
@@ -18,13 +18,13 @@
 					v-if="item.header"
 					class="mb-1 mt-3 border-b border-gray-300 text-xs font-bold uppercase text-blue-700"
 				>
-					{{ item.header }}
+					{{ $t(item.header) }}
 				</div>
 				<div
 					v-else-if="item.subheader"
 					class="mb-1 mt-2 text-sm font-semibold text-gray-700"
 				>
-					{{ item.subheader }}
+					{{ $t(item.subheader) }}
 				</div>
 				<div v-else class="ml-4 flex items-center gap-2">
 					<input
@@ -35,12 +35,14 @@
 						class="h-4 w-4"
 					/>
 					<label :for="`cb-${item.value}`" class="text-sm">
-						{{ item.label }}
+						{{ item.label ? $t(item.label) : "" }}
 					</label>
 				</div>
 			</div>
 		</div>
-		<p v-else class="text-sm text-gray-500">No options available.</p>
+		<p v-else class="text-sm text-gray-500">
+			{{ $t("No options available.") }}
+		</p>
 	</div>
 </template>
 

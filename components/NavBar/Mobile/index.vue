@@ -20,7 +20,7 @@
 				<div class="mb-4 flex justify-end">
 					<button
 						class=""
-						aria-label="Close menu"
+						:aria-label="$t('Close menu')"
 						@click="toggleMenu"
 					>
 						<X color="black" :size="30" />
@@ -36,7 +36,7 @@
 						class="py-2 text-end text-lg hover:underline"
 						@click="toggleMenu"
 					>
-						{{ link.label }}
+						{{ $t(link.label) }}
 					</NuxtLink>
 					<NavBarLogOut :mobile="true" />
 				</nav>

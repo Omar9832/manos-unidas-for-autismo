@@ -5,7 +5,9 @@
 				class="md:w-200 flex w-4/5 flex-col justify-between md:flex-row"
 			>
 				<div class="font-cormorant-garamond">
-					<h1 class="text-2xl">View Incoming Contact Forms</h1>
+					<h1 class="text-2xl">
+						{{ $t("View Incoming Contact Forms") }}
+					</h1>
 				</div>
 				<div class="flex w-full flex-row md:w-1/3">
 					<ViewContactFormSortControl
@@ -53,6 +55,7 @@ const columns = [
 const sortOptions = ["SSN", "Last Name"];
 const sortBy = ref("");
 const processingPatients = ref<Patient[]>([]);
+const { t } = useI18n();
 
 async function getPatients() {
 	try {
@@ -64,10 +67,10 @@ async function getPatients() {
 		processingPatients.value = response;
 
 		if (!response) {
-			throw new Error("Could not submit form");
+			throw new Error(t("Could not load contact forms"));
 		}
 	} catch {
-		console.log("Could not submit form");
+		console.log(t("Could not load contact forms"));
 	}
 }
 

@@ -6,7 +6,7 @@
 			<div class="md:w-180 flex-col flex-wrap font-light">
 				<!--Title of contact form-->
 				<h1 class="ml-5 mt-5 text-4xl sm:ml-0 sm:mr-5">
-					Patient Contact Form
+					{{ $t("Patient Contact Form") }}
 				</h1>
 
 				<!--div container for the form-->
@@ -87,9 +87,9 @@
 											<ListboxButton
 												class="flex w-full cursor-pointer items-start px-2"
 												>{{
-													gender == ""
-														? "Select Gender:"
-														: gender
+													gender === ""
+														? $t("Select Gender:")
+														: selectedGenderLabel
 												}}</ListboxButton
 											>
 											<ListboxOptions
@@ -103,10 +103,10 @@
 														g, index
 													) in genders"
 													:key="index"
-													:value="g"
+													:value="g.value"
 												>
 													<div class="px-5">
-														{{ g }}
+														{{ $t(g.label) }}
 													</div>
 												</ListboxOption>
 											</ListboxOptions>
@@ -149,7 +149,9 @@
 								class="flex h-auto w-full flex-col gap-3 sm:flex-row sm:gap-7"
 							>
 								<div class="flex flex-col">
-									<label class="">Medication:</label>
+									<label class="">{{
+										$t("Medication:")
+									}}</label>
 									<input
 										class="input w-70 sm:w-full"
 										type="text"
@@ -158,22 +160,26 @@
 								</div>
 
 								<div class="flex flex-col">
-									<label class="">Allergies:</label>
+									<label class="">{{
+										$t("Allergies:")
+									}}</label>
 									<input
 										class="input w-70 sm:w-full"
 										type="text"
 										v-model="data.allergies"
-										placeholder="List any allergies"
+										:placeholder="$t('List any allergies')"
 									/>
 								</div>
 
 								<div class="flex flex-col">
-									<label class="">Diet:</label>
+									<label class="">{{ $t("Diet:") }}</label>
 									<input
 										class="input w-70 sm:w-full"
 										type="text"
 										v-model="data.diet"
-										placeholder="Dietary restrictions/prefences"
+										:placeholder="
+											$t('Dietary restrictions/prefences')
+										"
 									/>
 								</div>
 							</div>
@@ -272,7 +278,9 @@
 											>
 												{{
 													data.country === ""
-														? "Select a country:"
+														? $t(
+																"Select a country:"
+															)
 														: data.country
 												}}
 											</ListboxButton>
@@ -380,7 +388,7 @@
 														? $t(
 																"Select the insurance:"
 															)
-														: insurance
+														: selectedInsuranceLabel
 												}}</ListboxButton
 											>
 											<ListboxOptions
@@ -396,10 +404,10 @@
 														ins, index
 													) in insuranceOptions"
 													:key="index"
-													:value="ins"
+													:value="ins.value"
 												>
 													<div class="px-5">
-														{{ ins }}
+														{{ $t(ins.label) }}
 													</div>
 												</ListboxOption>
 											</ListboxOptions>
@@ -427,10 +435,15 @@
 														? therapies
 																.map(
 																	(therapy) =>
+																		therapyLabelMap[
+																			therapy
+																		] ||
 																		therapy
 																)
 																.join(", ")
-														: "Select different therapies:"
+														: $t(
+																"Select different therapies:"
+															)
 												}}</ListboxButton
 											>
 											<ListboxOptions
@@ -443,12 +456,16 @@
 														as="div"
 														class="flex w-full cursor-pointer hover:bg-blue-500"
 														v-for="therapy in therapyOptions"
-														:key="therapy.name"
-														:value="therapy.name"
+														:key="therapy.value"
+														:value="therapy.value"
 														style="z-index: 10"
 													>
 														<div class="px-5">
-															{{ therapy.name }}
+															{{
+																$t(
+																	therapy.label
+																)
+															}}
 														</div>
 													</ListboxOption>
 												</ul>
@@ -500,7 +517,7 @@
 												0
 											"
 										>
-											X
+											{{ $t("Remove") }}
 										</button>
 									</div>
 								</div>
@@ -522,7 +539,7 @@
 											name="prevPatient"
 											v-model="data.prevPatient"
 											value="true"
-										/>Yes
+										/>{{ $t("Yes") }}
 									</label>
 									<label>
 										<input
@@ -530,7 +547,7 @@
 											name="prevPatient"
 											v-model="data.prevPatient"
 											value="false"
-										/>No
+										/>{{ $t("No") }}
 									</label>
 								</div>
 							</div>
@@ -549,7 +566,7 @@
 											name="diagnosis"
 											v-model="data.diagnosis"
 											value="true"
-										/>Yes
+										/>{{ $t("Yes") }}
 									</label>
 									<label>
 										<input
@@ -557,7 +574,7 @@
 											name="diagnosis"
 											v-model="data.diagnosis"
 											value="false"
-										/>No
+										/>{{ $t("No") }}
 									</label>
 								</div>
 							</div>
@@ -578,7 +595,7 @@
 											name="evaluation"
 											v-model="data.evaluation"
 											value="true"
-										/>Yes
+										/>{{ $t("Yes") }}
 									</label>
 									<label>
 										<input
@@ -586,7 +603,7 @@
 											name="evaluation"
 											v-model="data.evaluation"
 											value="false"
-										/>No
+										/>{{ $t("No") }}
 									</label>
 								</div>
 							</div>
@@ -617,7 +634,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted } from "vue";
+import { ref, reactive, onMounted, computed } from "vue";
 import {
 	Listbox,
 	ListboxButton,
@@ -626,8 +643,20 @@ import {
 } from "@headlessui/vue";
 import { $fetch } from "ofetch";
 
-const genders = ["Male", "Female", "Other"];
+const { t } = useI18n();
+
+const genders = [
+	{ value: "MALE", label: "Male" },
+	{ value: "FEMALE", label: "Female" },
+	{ value: "OTHER", label: "Other" },
+];
 const gender = ref("");
+
+const selectedGenderLabel = computed(() => {
+	if (!gender.value) return "";
+	const selected = genders.find((g) => g.value === gender.value);
+	return selected ? t(selected.label) : gender.value;
+});
 
 interface Country {
 	name: { common: string };
@@ -650,31 +679,51 @@ onMounted(async () => {
 });
 
 const insuranceOptions = [
-	"SENASA contributivo",
-	"SENASA subsidiado",
-	"ARS HUMANO",
-	"MAPFRE",
-	"LA MONUMENTAL",
-	"ARS Universal",
-	"ARS Meta Salud",
-	"ARS Plan Salud Banco Central",
-	"RENACER",
-	"Otro",
-	"Not Listed",
+	{ value: "SENASA CONTRIBUTIVO", label: "SENASA contributivo" },
+	{ value: "SENASA SUBSIDIADO", label: "SENASA subsidiado" },
+	{ value: "ARS HUMANO", label: "ARS HUMANO" },
+	{ value: "MAPFRE", label: "MAPFRE" },
+	{ value: "LA MONUMENTAL", label: "LA MONUMENTAL" },
+	{ value: "ARS UNIVERSAL", label: "ARS Universal" },
+	{ value: "ARS META SALUD", label: "ARS Meta Salud" },
+	{
+		value: "ARS PLAN SALUD BANCO CENTRAL",
+		label: "ARS Plan Salud Banco Central",
+	},
+	{ value: "RENACER", label: "RENACER" },
+	{ value: "OTRO", label: "Otro" },
+	{ value: "NOT LISTED", label: "Not Listed" },
 ];
 const insurance = ref("");
 
+const selectedInsuranceLabel = computed(() => {
+	if (!insurance.value) return "";
+	const selected = insuranceOptions.find(
+		(opt) => opt.value === insurance.value
+	);
+	return selected ? t(selected.label) : insurance.value;
+});
+
 const therapyOptions = [
-	{ name: "Social Skills Workshop" },
-	{ name: "Assessment & Diagnosis" },
-	{ name: "Occupational Therapy" },
-	{ name: "Language Therapy" },
-	{ name: "Behavioral Therapy" },
-	{ name: "Learning Therapy" },
-	{ name: "Parental Support Group" },
-	{ name: "Preparation for Adult Life" },
+	{ value: "Social Skills Workshop", label: "Social Skills Workshop" },
+	{ value: "Assessment & Diagnosis", label: "Assessment & Diagnosis" },
+	{ value: "Occupational Therapy", label: "Occupational Therapy" },
+	{ value: "Language Therapy", label: "Language Therapy" },
+	{ value: "Behavioral Therapy", label: "Behavioral Therapy" },
+	{ value: "Learning Therapy", label: "Learning Therapy" },
+	{ value: "Parental Support Group", label: "Parental Support Group" },
+	{
+		value: "Preparation for Adult Life",
+		label: "Preparation for Adult Life",
+	},
 ];
-const therapies = ref([]); //types of therapies
+const therapies = ref<string[]>([]); //types of therapies
+
+const therapyLabelMap = computed<Record<string, string>>(() => {
+	return Object.fromEntries(
+		therapyOptions.map((opt) => [opt.value, t(opt.label)])
+	);
+});
 
 const data = reactive<{
 	firstName: string;
@@ -756,7 +805,7 @@ async function handleSubmit() {
 		fName: data.firstName,
 		mInit: data.middleName.substring(0, 1),
 		lName: data.lastName,
-		gender: gender.value.toUpperCase(),
+		gender: gender.value,
 		dob: new Date(data.DOB),
 		nationality: data.nationality,
 		medication: data.medication,
@@ -769,7 +818,7 @@ async function handleSubmit() {
 		postcode: Number(data.postalCode),
 		identification: data.ID,
 		city: data.locality,
-		insurance: insurance.value.toUpperCase().replace(" ", "_"),
+		insurance: insurance.value.replace(/\s+/g, "_"),
 		email: data.email,
 		phone: data.phone,
 		isDiagnosed: data.diagnosis === "true",
@@ -797,7 +846,7 @@ async function handleSubmit() {
 		console.log(formData.email);
 		console.log(e.statusMessage + ":");
 		console.log(e.data);
-		alert("Form submit encountered an error, check console");
+		alert(t("Form submit encountered an error, check console"));
 	}
 }
 

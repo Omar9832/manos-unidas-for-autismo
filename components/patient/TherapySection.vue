@@ -108,7 +108,9 @@ async function handleProgressReportSave(formData: Record<string, unknown>) {
 		closeModal("progressReport");
 		editingNoteId.value = null;
 	} else {
-		alert("Could not save therapy note: " + result.error);
+		alert(
+			`${useNuxtApp().$i18n.t("Could not save therapy note")}: ${result.error}`
+		);
 	}
 }
 </script>

@@ -1,11 +1,11 @@
 <template>
 	<section class="mt-6 rounded border p-4">
 		<div class="mb-2 flex items-center justify-between">
-			<h2 class="text-xl font-semibold">Therapy Notes</h2>
+			<h2 class="text-xl font-semibold">{{ $t("Therapy Notes") }}</h2>
 		</div>
 
 		<div v-if="!notes.length" class="text-sm text-gray-500">
-			No therapy notes recorded yet.
+			{{ $t("No therapy notes recorded yet.") }}
 		</div>
 
 		<div
@@ -17,19 +17,21 @@
 			<div class="flex items-center justify-between">
 				<div>
 					<div class="font-semibold">
-						Created: {{ formatDate(note.createdAt) }}
+						{{ $t("Created") }}: {{ formatDate(note.createdAt) }}
 					</div>
 
 					<div
 						v-if="note.updatedAt !== note.createdAt"
 						class="text-xs text-gray-500"
 					>
-						Updated: {{ formatDate(note.updatedAt) }}
+						{{ $t("Updated") }}: {{ formatDate(note.updatedAt) }}
 					</div>
 					<div class="text-sm text-gray-600">
 						{{
-							therapyTypes[String(note.therapyType)] ||
-							String(note.therapyType)
+							$t(
+								therapyTypes[String(note.therapyType)] ||
+									String(note.therapyType)
+							)
 						}}
 					</div>
 				</div>
@@ -39,13 +41,13 @@
 						class="rounded bg-blue-600 px-3 py-1 text-xs text-white hover:bg-blue-700"
 						@click="$emit('open-note', note)"
 					>
-						Open
+						{{ $t("Open") }}
 					</button>
 					<button
 						class="rounded bg-blue-600 px-3 py-1 text-xs text-white hover:bg-blue-700"
 						@click="$emit('edit-note', note)"
 					>
-						Edit
+						{{ $t("Edit") }}
 					</button>
 				</div>
 			</div>

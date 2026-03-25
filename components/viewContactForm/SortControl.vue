@@ -7,7 +7,11 @@
 	>
 		<div>
 			<ListboxButton class="bg-smoky w-full cursor-pointer py-2">
-				{{ modelValue == "" ? "Sort By:" : "Sort By: " + modelValue }}
+				{{
+					modelValue == ""
+						? $t("Sort By:")
+						: `${$t("Sort By:")} ${$t(modelValue)}`
+				}}
 			</ListboxButton>
 			<ListboxOptions as="div" class="bg-smoky md:w-66 absolute w-1/5">
 				<ListboxOption
@@ -17,7 +21,7 @@
 					:value="option"
 					class="bg-smoky w-full cursor-pointer px-5 hover:bg-blue-500"
 				>
-					<div>{{ option }}</div>
+					<div>{{ $t(option) }}</div>
 				</ListboxOption>
 			</ListboxOptions>
 		</div>

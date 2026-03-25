@@ -15,11 +15,11 @@
 					v-model="email"
 					required
 					type="text"
-					placeholder="User's Email"
+					:placeholder="$t(`User's Email`)"
 					class="outline-solid rounded-md bg-slate-100 p-2 outline-2 outline-blue-950"
 				/>
 				<button class="rounded-md bg-blue-950 p-2 text-white">
-					Submit
+					{{ $t("Submit") }}
 				</button>
 			</form>
 		</div>

@@ -1,7 +1,7 @@
 <template>
 	<div class="flex flex-col">
 		<label
-			>{{ fieldConfig.label
+			>{{ $t(fieldConfig.label)
 			}}<span v-if="fieldConfig.required" class="text-red-500"
 				>*</span
 			></label
@@ -10,7 +10,9 @@
 			v-model="model"
 			:type="fieldConfig.type"
 			class="input w-70 sm:w-full"
-			:placeholder="fieldConfig.placeholder"
+			:placeholder="
+				fieldConfig.placeholder ? $t(fieldConfig.placeholder) : ''
+			"
 			:required="fieldConfig.required"
 		/>
 	</div>

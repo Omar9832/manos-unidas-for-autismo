@@ -10,7 +10,7 @@
 				class="text-sm underline hover:cursor-pointer"
 				@click="addGoal"
 			>
-				+ Add other goal
+				{{ $t("+ Add other goal") }}
 			</button>
 		</div>
 		<div v-if="goals.length" class="space-y-3">
@@ -24,7 +24,7 @@
 						:value="cg.label"
 						type="text"
 						class="input w-full"
-						placeholder="Goal name (e.g., 'Other: XYZ')"
+						:placeholder="$t(`Goal name (e.g., 'Other: XYZ')`)"
 						@input="
 							updateGoal(
 								cg.id,
@@ -38,14 +38,14 @@
 						class="text-xs text-red-600 underline hover:cursor-pointer"
 						@click="removeGoal(cg.id)"
 					>
-						Remove
+						{{ $t("Remove") }}
 					</button>
 				</div>
 				<textarea
 					:value="cg.details"
 					class="input w-full"
 					rows="2"
-					placeholder="Details for this other goal"
+					:placeholder="$t('Details for this other goal')"
 					@input="
 						updateGoal(
 							cg.id,
@@ -57,7 +57,11 @@
 			</div>
 		</div>
 		<p v-else class="text-sm text-gray-500">
-			Click "Add other goal" to define custom goals for this therapy.
+			{{
+				$t(
+					'Click "Add other goal" to define custom goals for this therapy.'
+				)
+			}}
 		</p>
 	</div>
 </template>

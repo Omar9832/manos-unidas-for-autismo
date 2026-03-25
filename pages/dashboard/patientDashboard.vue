@@ -10,14 +10,14 @@ const { userId } = useAuthState();
 
 const patientButtons = [
 	{
-		path: "/scheduleView",
+		path: { name: "admin-scheduleView" },
 		icon: Calendar,
-		label: "SCHEDULE",
+		label: "Schedule",
 	},
 	{
 		path: { name: "myProfile-id", params: { id: userId.value } },
 		icon: User,
-		label: "VIEW PROFILE",
+		label: "View Profile",
 	},
 ];
 </script>

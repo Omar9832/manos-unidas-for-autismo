@@ -9,19 +9,19 @@ useDashboardGuard("USER_SERVICE");
 
 const userServiceButtons = [
 	{
-		path: "/scheduleView",
+		path: { name: "admin-scheduleView" },
 		icon: Calendar,
-		label: "SCHEDULE",
+		label: "Schedule",
 	},
 	{
-		path: "/patientSearch",
+		path: { name: "patient-patientSearch" },
 		icon: Users,
-		label: "VIEW PATIENTS",
+		label: "View Patients",
 	},
 	{
 		path: "/viewContactForms",
 		icon: FileText,
-		label: "VIEW NEW CONTACT FORMS",
+		label: "View New Contact Forms",
 	},
 ];
 </script>

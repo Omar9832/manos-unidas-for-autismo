@@ -3,7 +3,7 @@
 		<div class="flex h-auto place-content-center overflow-y-auto">
 			<div class="md:w-180 flex-col flex-wrap font-light">
 				<h1 class="ml-5 mt-5 text-4xl sm:ml-0 sm:mr-5">
-					Patient Contact Form
+					{{ $t("Patient Contact Form") }}
 				</h1>
 				<div class="justify-start p-5 text-lg">
 					<form
@@ -15,7 +15,7 @@
 							:key="section.sectionTitle"
 						>
 							<h2 class="mb-3 mt-5 text-2xl font-semibold">
-								{{ section.sectionTitle }}
+								{{ $t(section.sectionTitle) }}
 							</h2>
 							<div class="flex w-full flex-wrap gap-5 py-5">
 								<div
@@ -33,7 +33,7 @@
 							</div>
 						</div>
 						<button class="btn mt-5 flex flex-col">
-							Submit form
+							{{ $t("Submit form") }}
 						</button>
 					</form>
 				</div>
@@ -64,7 +64,11 @@ async function handleSubmit() {
 		formData.value = {};
 	} catch (e) {
 		console.log(e);
-		alert("Form submit encountered an error, check console");
+		alert(
+			useNuxtApp().$i18n.t(
+				"Form submit encountered an error, check console"
+			)
+		);
 	}
 }
 </script>

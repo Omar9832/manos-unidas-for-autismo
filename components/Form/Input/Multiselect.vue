@@ -1,7 +1,7 @@
 <template>
 	<div class="relative flex flex-col">
 		<label
-			>{{ fieldConfig.label
+			>{{ $t(fieldConfig.label)
 			}}<span v-if="fieldConfig.required" class="text-red-500"
 				>*</span
 			></label
@@ -19,7 +19,7 @@
 					{{
 						selectedLabels.length > 0
 							? selectedLabels.join(", ")
-							: `Select ${fieldConfig.label}:`
+							: `${$t("Select")} ${$t(fieldConfig.label)}:`
 					}}
 				</ListboxButton>
 				<ListboxOptions
@@ -34,7 +34,7 @@
 						class="flex w-full cursor-pointer hover:bg-blue-500"
 						:value="opt.value"
 					>
-						<div class="px-5">{{ opt.label }}</div>
+						<div class="px-5">{{ $t(opt.label) }}</div>
 					</ListboxOption>
 				</ListboxOptions>
 			</div>
@@ -60,8 +60,10 @@ const model = defineModel<FormFieldValue>();
 const selectedLabels = computed(() => {
 	const selected = model.value as string[] | undefined;
 	if (!selected || !Array.isArray(selected)) return [];
-	return selected.map(
-		(v) => props.fieldConfig.options?.find((o) => o.value === v)?.label ?? v
+	return selected.map((v) =>
+		useNuxtApp().$i18n.t(
+			props.fieldConfig.options?.find((o) => o.value === v)?.label ?? v
+		)
 	);
 });
 </script>

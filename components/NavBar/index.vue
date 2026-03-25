@@ -7,7 +7,7 @@
 			class="flex cursor-pointer items-center"
 			@click="dashboardNavigation"
 		>
-			<div class="text-xl font-bold">Connected Care</div>
+			<div class="text-xl font-bold">{{ $t("Connected Care") }}</div>
 		</div>
 
 		<!-- Hamburger menu button: visible only on mobile -->
@@ -24,7 +24,7 @@
 					:to="localePath({ name: link.to, params: link.params })"
 					class="hover:underline"
 				>
-					{{ link.label }}
+					{{ $t(link.label) }}
 				</NuxtLink>
 			</div>
 

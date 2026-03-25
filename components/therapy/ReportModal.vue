@@ -14,7 +14,7 @@
 			class="relative z-10 mx-4 max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded bg-white p-6 shadow-md"
 			@click.stop
 		>
-			<h2 class="mb-4 text-xl font-bold">Therapy Note</h2>
+			<h2 class="mb-4 text-xl font-bold">{{ $t("Therapy Note") }}</h2>
 			<form @submit.prevent="handleSubmit">
 				<!-- Custom inputs (therapy select, objective details, custom goals) -->
 				<div
@@ -71,10 +71,10 @@
 						class="bg-blay px-2 hover:cursor-pointer"
 						@click="$emit('update:modelValue', false)"
 					>
-						Cancel
+						{{ $t("Cancel") }}
 					</button>
 					<button type="submit" class="btn hover:cursor-pointer">
-						Save
+						{{ $t("Save") }}
 					</button>
 				</div>
 			</form>

@@ -9,7 +9,7 @@
 					:key="col.key"
 					class="border-collapse border-2 border-b-black px-2"
 				>
-					{{ col.label }}
+					{{ $t(col.label) }}
 				</th>
 			</tr>
 		</thead>
@@ -34,7 +34,7 @@
 				<td class="border-collapse border-2 border-b-black px-2">
 					{{
 						patient.NonEmployee?.Patient?.ContactForm?.comment == ""
-							? "None"
+							? $t("None")
 							: patient.NonEmployee?.Patient?.ContactForm?.comment
 					}}
 				</td>

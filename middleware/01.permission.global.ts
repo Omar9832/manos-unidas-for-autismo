@@ -19,8 +19,18 @@ export default defineNuxtRouteMiddleware(async (to, from) => {
 
 	// TODO, handle when navigating back to index page while logged in
 	if (to.path == "/") {
+		if (
+			permissions &&
+			typeof permissions === "object" &&
+			Object.entries(permissions).some(
+				([permission, allowed]) =>
+					permission !== AccessPermission.PUBLIC && Boolean(allowed)
+			)
+		) {
+			return dashboardNavigation();
+		}
 		console.log("Navigation authorized");
-		return dashboardNavigation();
+		return;
 	}
 
 	// page does not exist in pageAccessMap

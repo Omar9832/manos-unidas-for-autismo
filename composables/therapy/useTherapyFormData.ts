@@ -129,7 +129,7 @@ export function useTherapyFormData(
 
 	function validate(): boolean {
 		if (!formData.value.selectedTherapy) {
-			alert("Please select a therapy.");
+			alert(useNuxtApp().$i18n.t("Please select a therapy."));
 			return false;
 		}
 
@@ -144,7 +144,11 @@ export function useTherapyFormData(
 			(g) => g.label?.trim() || g.details?.trim()
 		);
 		if (!hasObjectives && !hasCustomGoals) {
-			alert("Please select at least one objective or add another goal.");
+			alert(
+				useNuxtApp().$i18n.t(
+					"Please select at least one objective or add another goal."
+				)
+			);
 			return false;
 		}
 
@@ -216,7 +220,7 @@ export function useTherapyFormData(
 				} else {
 					formData.value.customGoals.push({
 						id: formData.value.customGoals.length + 1,
-						label: obj.goalLabel || "Other",
+						label: obj.goalLabel || useNuxtApp().$i18n.t("Other"),
 						details: obj.details || "",
 					});
 				}

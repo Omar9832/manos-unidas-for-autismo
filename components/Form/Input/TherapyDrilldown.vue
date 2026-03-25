@@ -10,7 +10,7 @@
 				class="input w-full"
 				:required="fieldConfig.required"
 			>
-				<option value="" disabled>Select a therapy</option>
+				<option value="" disabled>{{ $t("Select a therapy") }}</option>
 				<option
 					v-for="(label, key) in therapyTypes"
 					:key="key"
@@ -27,7 +27,7 @@
 			:field-config="objectivesFieldConfig"
 		/>
 		<p v-else class="text-sm text-gray-500">
-			Select a therapy first to see its objectives.
+			{{ $t("Select a therapy first to see its objectives.") }}
 		</p>
 	</div>
 </template>

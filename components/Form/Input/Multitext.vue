@@ -1,7 +1,7 @@
 <template>
 	<div class="flex flex-col">
 		<label
-			>{{ fieldConfig.label
+			>{{ $t(fieldConfig.label)
 			}}<span v-if="fieldConfig.required" class="text-red-500"
 				>*</span
 			></label
@@ -19,7 +19,7 @@
 					class="btn cursor-pointer"
 					@click="removeEntry(i)"
 				>
-					X
+					{{ $t("Remove") }}
 				</button>
 			</div>
 		</div>
@@ -28,7 +28,7 @@
 			class="btn mt-2 w-fit cursor-pointer"
 			@click="addEntry"
 		>
-			+ Add
+			{{ $t("+ Add") }}
 		</button>
 	</div>
 </template>

@@ -33,7 +33,7 @@ const pageAccessMap: { [routeName: string]: AccessPermission } = {
 	"dashboard-parentDashboard": AccessPermission.PARENT,
 	"childProfile-id": AccessPermission.PARENT,
 	// All Staff Pages
-	// "patient-patientSearch": AccessPermission.STAFF,
+	"patient-patientSearch": AccessPermission.STAFF,
 	"patientProfile-id": AccessPermission.STAFF,
 	"patient-viewContactForms": AccessPermission.STAFF,
 	// Therapist Pages

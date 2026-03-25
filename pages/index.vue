@@ -11,7 +11,7 @@
 					@click="goToLogin"
 					class="rounded-md bg-blue-950 px-8 py-4 text-center text-lg font-medium text-white transition hover:bg-blue-900"
 				>
-					Log In
+					{{ $t("Log In") }}
 				</button>
 
 				<!-- Sign Up Button -->
@@ -19,7 +19,7 @@
 					@click="goToSignUp"
 					class="rounded-md border-2 border-blue-950 bg-white px-8 py-4 text-center text-lg font-medium text-blue-950 transition hover:bg-gray-50"
 				>
-					Sign Up
+					{{ $t("Sign Up") }}
 				</button>
 			</div>
 		</div>

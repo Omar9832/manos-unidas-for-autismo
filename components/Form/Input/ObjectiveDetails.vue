@@ -15,7 +15,7 @@
 				</div>
 				<textarea
 					:value="value.details[objectiveKey] ?? ''"
-					:placeholder="`Details for: ${objectiveKey}`"
+					:placeholder="`${$t('Details for:')} ${objectiveKey}`"
 					class="input w-full"
 					rows="2"
 					@input="
@@ -28,10 +28,10 @@
 			</div>
 		</div>
 		<p v-else class="text-sm text-gray-500">
-			Select at least one objective above.
+			{{ $t("Select at least one objective above.") }}
 		</p>
 		<div class="mt-3">
-			<label class="mb-1 block font-medium">Date</label>
+			<label class="mb-1 block font-medium">{{ $t("Date") }}</label>
 			<input
 				:value="value.date"
 				type="date"

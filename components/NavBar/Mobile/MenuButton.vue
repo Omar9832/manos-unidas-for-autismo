@@ -1,6 +1,6 @@
 <template>
 	<div class="sm:hidden">
-		<button aria-label="Toggle menu" @click="toggleMenu">
+		<button :aria-label="$t('Toggle menu')" @click="toggleMenu">
 			<!-- Simple hamburger icon -->
 			<Menu />
 		</button>

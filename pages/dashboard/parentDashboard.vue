@@ -8,14 +8,14 @@ useDashboardGuard("PARENT");
 
 const parentButtons = [
 	{
-		path: "/scheduleView",
+		path: { name: "admin-scheduleView" },
 		icon: Calendar,
-		label: "SCHEDULE",
+		label: "Schedule",
 	},
 	{
 		path: { name: "childSearch" },
 		icon: User,
-		label: "VIEW CHILDREN'S PROFILES",
+		label: "View Children Profiles",
 	},
 ];
 </script>

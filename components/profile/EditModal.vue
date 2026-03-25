@@ -16,7 +16,7 @@
 			class="max-w-7/12 relative z-10 w-full overflow-y-auto bg-white p-6 shadow-md"
 			@click.stop
 		>
-			<h2 class="mb-4 text-xl font-bold">Edit Profile</h2>
+			<h2 class="mb-4 text-xl font-bold">{{ $t("Edit Profile") }}</h2>
 			<form @submit.prevent="$emit('save', formData)">
 				<template
 					v-for="section in formBlueprint.slice(0, 3)"
@@ -42,10 +42,10 @@
 						class="bg-blay px-2 hover:cursor-pointer"
 						@click="$emit('update:modelValue', false)"
 					>
-						Cancel
+						{{ $t("Cancel") }}
 					</button>
 					<button type="submit" class="btn hover:cursor-pointer">
-						Save
+						{{ $t("Save") }}
 					</button>
 				</div>
 			</form>

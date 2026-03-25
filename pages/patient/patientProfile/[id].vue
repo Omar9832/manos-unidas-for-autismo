@@ -3,7 +3,7 @@
 		<!-- Dashboard Header -->
 		<div class="mb-4 flex flex-row items-center">
 			<h1 class="font-cormorant-garamond text-nowrap text-3xl font-bold">
-				User Profile
+				{{ $t("User Profile") }}
 			</h1>
 			<div class="w-full"></div>
 
@@ -13,13 +13,13 @@
 					class="btn text-nowrap hover:cursor-pointer"
 					@click="patientSection?.openEditModal()"
 				>
-					Edit Profile
+					{{ $t("Edit Profile") }}
 				</button>
 				<button
 					class="ml-2 rounded bg-blue-500 px-3 py-1 text-white hover:bg-blue-600"
 					@click="patientSection?.openRecommendationsModal()"
 				>
-					Therapist Recommendations
+					{{ $t("Therapist Recommendations") }}
 				</button>
 			</template>
 
@@ -28,7 +28,7 @@
 				class="btn text-nowrap hover:cursor-pointer"
 				@click="patientSection?.handleNewNote()"
 			>
-				Write Therapy Notes
+				{{ $t("Write Therapy Notes") }}
 			</button>
 		</div>
 

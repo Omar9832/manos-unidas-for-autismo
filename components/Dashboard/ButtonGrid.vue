@@ -16,7 +16,9 @@
 					>
 						<component :is="button.icon" :size="84" color="black" />
 					</button>
-					<span class="text-sm font-medium">{{ button.label }}</span>
+					<span class="text-sm font-medium">{{
+						$t(button.label)
+					}}</span>
 				</div>
 			</div>
 		</div>

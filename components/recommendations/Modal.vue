@@ -14,7 +14,9 @@
 			class="max-h-9/12 relative z-10 w-full max-w-3xl overflow-auto rounded bg-white p-6 shadow-md"
 			@click.stop
 		>
-			<h2 class="mb-4 text-xl font-bold">Therapist Recommendations</h2>
+			<h2 class="mb-4 text-xl font-bold">
+				{{ $t("Therapist Recommendations") }}
+			</h2>
 
 			<div v-if="recommendations.length" class="space-y-3 text-sm">
 				<ul class="ml-5 list-disc">
@@ -38,7 +40,7 @@
 				</ul>
 			</div>
 			<div v-else>
-				<p>No rec available.</p>
+				<p>{{ $t("No rec available.") }}</p>
 			</div>
 
 			<div class="mt-4 flex justify-end">
@@ -47,7 +49,7 @@
 					class="bg-blay px-2 hover:cursor-pointer"
 					@click="$emit('update:modelValue', false)"
 				>
-					Close
+					{{ $t("Close") }}
 				</button>
 			</div>
 		</div>

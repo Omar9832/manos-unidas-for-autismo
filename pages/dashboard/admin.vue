@@ -9,7 +9,7 @@ useDashboardGuard("ADMIN");
 
 const adminButtons = [
 	{
-		path: "/scheduleView",
+		path: { name: "admin-scheduleView" },
 		icon: Calendar,
 		label: "Schedule",
 	},

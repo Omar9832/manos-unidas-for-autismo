@@ -14,27 +14,27 @@
 			class="max-h-9/12 max-w-3/12 relative z-10 w-full overflow-auto rounded bg-white p-6 shadow-md"
 			@click.stop
 		>
-			<h2 class="mb-4 text-xl font-bold">Therapy Note</h2>
+			<h2 class="mb-4 text-xl font-bold">{{ $t("Therapy Note") }}</h2>
 
 			<div v-if="note" class="space-y-3 text-sm">
 				<p>
-					<strong>Created at:</strong>
+					<strong>{{ $t("Created at:") }}</strong>
 					{{ formatDate(note.createdAt) }}
 				</p>
 
 				<p v-if="note.updatedAt && note.updatedAt !== note.createdAt">
-					<strong>Updated at:</strong>
+					<strong>{{ $t("Updated at:") }}</strong>
 					{{ formatDate(note.updatedAt) }}
 				</p>
 
 				<p>
-					<strong>Therapy:</strong>
-					{{ therapyTypes[note.therapyType] || note.therapyType }}
+					<strong>{{ $t("Therapy:") }}</strong>
+					{{ $t(therapyTypes[note.therapyType] || note.therapyType) }}
 				</p>
 
 				<div v-if="note.objectives?.length">
 					<strong
-						>Objectives worked on
+						>{{ $t("Objectives worked on") }}
 						<span v-if="note.objectivesDate">
 							({{ formatDate(note.objectivesDate) }}) </span
 						>:
@@ -50,7 +50,7 @@
 				<template v-for="field in noteFields" :key="field.key">
 					<p v-if="note[field.key]">
 						<strong>
-							{{ field.label }}
+							{{ $t(field.label) }}
 							<span v-if="field.dateKey && note[field.dateKey]">
 								({{ formatDate(note[field.dateKey]) }}) </span
 							>:
@@ -66,7 +66,7 @@
 					class="bg-blay px-2 hover:cursor-pointer"
 					@click="$emit('update:modelValue', false)"
 				>
-					Close
+					{{ $t("Close") }}
 				</button>
 			</div>
 		</div>
@@ -126,9 +126,9 @@ defineEmits<{
 }>();
 
 function formatDate(value?: string | Date | null) {
-	if (!value) return "No date";
+	if (!value) return useNuxtApp().$i18n.t("No date");
 	const d = new Date(value);
-	if (isNaN(d.getTime())) return "No date";
+	if (isNaN(d.getTime())) return useNuxtApp().$i18n.t("No date");
 
 	return d.toLocaleString("en-US", {
 		year: "numeric",
