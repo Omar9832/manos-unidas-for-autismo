@@ -60,6 +60,10 @@ async function handleSubmit() {
 			await navigateTo("/patientDashboard");
 		} else if (access.value[AccessPermission.THERAPIST]) {
 			await navigateTo("/therapistDashboard");
+		} else if (access.value[AccessPermission.NEURO_DEV]) {
+			await navigateTo("/neuroDevDashboard");
+		} else if (access.value[AccessPermission.IT_SERVICE]) {
+			await navigateTo("/iTServiceDashboard");
 		} else {
 			await navigateTo("/Dashboard");
 		}

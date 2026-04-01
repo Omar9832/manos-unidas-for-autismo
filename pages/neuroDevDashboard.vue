@@ -28,7 +28,7 @@ import { Users } from "lucide-vue-next";
 const access = useCookie("AccessPermission");
 // Redirect if not user service
 onMounted(() => {
-	if (!access.value?.[AccessPermission.THERAPIST]) {
+	if (!access.value?.[AccessPermission.NEURO_DEV]) {
 		navigateTo("/dashboard");
 	}
 });

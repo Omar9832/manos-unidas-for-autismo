@@ -59,7 +59,7 @@ import { Calendar, FileText, Users } from "lucide-vue-next";
 const access = useCookie("AccessPermission");
 
 // Redirect if not admin
-if (!access.value?.[AccessPermission.ADMIN]) {
+if (!access.value?.[AccessPermission.IT_SERVICE]) {
 	navigateTo("/dashboard");
 }
 

@@ -25,7 +25,7 @@ const schema = z.object({
 	city: z.string(),
 	insurance: z.nativeEnum(InsuranceCompany),
 	contactPref: z.nativeEnum(ContactType).default("PHONE"),
-	email: z.string().email().optional(),
+	email: z.string().email(),
 	phone: z.string(),
 	whatsapp: z.string().optional(),
 	isDiagnosed: z.boolean(),

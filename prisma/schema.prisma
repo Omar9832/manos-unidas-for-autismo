@@ -199,7 +199,9 @@ enum ContactType {
 enum UserType {
   ADMIN
   USER_SERVICE
+  IT_SERVICE
   THERAPIST
+  NEURO_DEV
 }
 
 enum Gender {

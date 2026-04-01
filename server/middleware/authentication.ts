@@ -43,11 +43,19 @@ export default defineEventHandler(async (event) => {
 				event.context.permissions[AccessPermission.THERAPIST] = true;
 				event.context.permissions[AccessPermission.STAFF] = true;
 			}
+			if (user.type === UserType.NEURO_DEV) {
+				event.context.permissions[AccessPermission.THERAPIST] = true;
+				event.context.permissions[AccessPermission.STAFF] = true;
+			}
 			if (user.type === UserType.USER_SERVICE) {
 				event.context.permissions[AccessPermission.USER_SERVICE] = true;
 				event.context.permissions[AccessPermission.STAFF] = true;
 			}
 			if (user.type === UserType.ADMIN) {
+				event.context.permissions[AccessPermission.ADMIN] = true;
+				event.context.permissions[AccessPermission.STAFF] = true;
+			}
+			if (user.type === UserType.IT_SERVICE) {
 				event.context.permissions[AccessPermission.ADMIN] = true;
 				event.context.permissions[AccessPermission.STAFF] = true;
 			}

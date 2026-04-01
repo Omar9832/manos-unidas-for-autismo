@@ -5,7 +5,9 @@ enum AccessPermission {
 	PARENT = "PARENT",
 	STAFF = "STAFF",
 	THERAPIST = "THERAPIST",
+	NEURO_DEV = "NEURO_DEV",
 	USER_SERVICE = "USER_SERVICE",
+	IT_SERVICE = "IT_SERVICE",
 	ADMIN = "ADMIN",
 }
 
@@ -36,10 +38,12 @@ const pageAccessMap: { [routeName: string]: AccessPermission } = {
 	viewContactForms: AccessPermission.STAFF,
 	// Therapist Pages
 	therapistDashboard: AccessPermission.THERAPIST,
+	neuroDevDashboard: AccessPermission.NEURO_DEV,
 	// User Service Pages
 	userServiceDashboard: AccessPermission.USER_SERVICE,
 	// Admin Pages
 	admin: AccessPermission.ADMIN,
+	iTServiceDashboard: AccessPermission.IT_SERVICE,
 	employeeSearch: AccessPermission.ADMIN,
 
 	createAccount: AccessPermission.ADMIN,
