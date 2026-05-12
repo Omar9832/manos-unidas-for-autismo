@@ -55,7 +55,7 @@
 				<div
 					v-for="session in combinedReferrals[dayIndex - 1]"
 					:key="session.id"
-					class="absolute right-0 left-0 mx-1 rounded px-2 py-1 text-xs shadow-sm cursor-pointer flex items-center justify-center"
+					class="absolute right-0 left-0 mx-1 flex cursor-pointer items-center justify-center rounded px-2 py-1 text-xs shadow-sm"
 					:style="{
 						top: getSessionTop(session),
 						height: getSessionHeight(session),
@@ -64,9 +64,21 @@
 					}"
 					@click="selectReferral(session)"
 				>
-					<span class="font-semibold text-center text-[30px]">
-						{{ session.patient.firstName }}
-					</span>
+					<div
+						class="flex w-full flex-col items-center justify-center px-1 text-center"
+					>
+						<span
+							class="w-full truncate text-sm leading-tight font-semibold"
+						>
+							{{ session.patient.firstName }}
+						</span>
+						<span
+							v-if="session.services"
+							class="w-full truncate text-[10px] leading-tight opacity-80"
+						>
+							{{ formatServices(session.services) }}
+						</span>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -76,36 +88,64 @@
 			class="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
 			@click.self="selectedReferral = null"
 		>
-			<div class="bg-white rounded shadow-xl w-96 flex flex-col h-[400px]">
-				<div class="px-6 pt-6 pb-4 border-b border-gray-200">
-					<div class="text-xl font-bold text-gray-800">Referral Details</div>
-				</div>
-
-				<div class="px-6 py-4 flex flex-col gap-4">
-					<div class="flex flex-col gap-1">
-						<span class="text-sm font-medium text-gray-500">Patient</span>
-						<span class="text-sm text-gray-800">{{ selectedReferral.patient.firstName }}</span>
-					</div>
-
-					<div class="flex flex-col gap-1">
-						<span class="text-sm font-medium text-gray-500">Time</span>
-						<span class="text-sm text-gray-800">{{ formatReferralTime(selectedReferral.time) }}</span>
-					</div>
-
-					<div v-if="selectedReferral.therapyRecommendation" class="flex flex-col gap-1">
-						<span class="text-sm font-medium text-gray-500">Therapy Recommendation</span>
-						<span class="text-sm text-gray-800">{{ selectedReferral.therapyRecommendation }}</span>
-					</div>
-
-					<div v-if="selectedReferral.therapistType" class="flex flex-col gap-1">
-						<span class="text-sm font-medium text-gray-500">Therapist Type</span>
-						<span class="text-sm text-gray-800">{{ selectedReferral.therapistType }}</span>
+			<div
+				class="flex h-[400px] w-96 flex-col rounded bg-white shadow-xl"
+			>
+				<div class="border-b border-gray-200 px-6 pt-6 pb-4">
+					<div class="text-xl font-bold text-gray-800">
+						Referral Details
 					</div>
 				</div>
 
-				<div class="px-6 py-4 border-t border-gray-200 flex justify-end">
+				<div class="flex flex-col gap-4 px-6 py-4">
+					<div class="flex flex-col gap-1">
+						<span class="text-sm font-medium text-gray-500"
+							>Patient</span
+						>
+						<span class="text-sm text-gray-800">{{
+							selectedReferral.patient.firstName
+						}}</span>
+					</div>
+
+					<div class="flex flex-col gap-1">
+						<span class="text-sm font-medium text-gray-500"
+							>Time</span
+						>
+						<span class="text-sm text-gray-800">{{
+							formatReferralTime(selectedReferral.time)
+						}}</span>
+					</div>
+
+					<div
+						v-if="selectedReferral.therapyRecommendation"
+						class="flex flex-col gap-1"
+					>
+						<span class="text-sm font-medium text-gray-500"
+							>Therapy Recommendation</span
+						>
+						<span class="text-sm text-gray-800">{{
+							selectedReferral.therapyRecommendation
+						}}</span>
+					</div>
+
+					<div
+						v-if="selectedReferral.therapistType"
+						class="flex flex-col gap-1"
+					>
+						<span class="text-sm font-medium text-gray-500"
+							>Therapist Type</span
+						>
+						<span class="text-sm text-gray-800">{{
+							selectedReferral.therapistType
+						}}</span>
+					</div>
+				</div>
+
+				<div
+					class="flex justify-end border-t border-gray-200 px-6 py-4"
+				>
 					<button
-						class="px-5 py-2 text-sm text-white rounded cursor-pointer"
+						class="cursor-pointer rounded px-5 py-2 text-sm text-white"
 						style="background-color: #1e3a5f"
 						@click="selectedReferral = null"
 					>
@@ -135,10 +175,26 @@ type ReferralItem = {
 	time: string;
 	duration: number;
 	patient: { firstName: string };
+	services?: string | null;
 	therapyRecommendation?: string;
 	therapistType?: string;
 	isReferral: true;
 };
+
+function formatServices(services: string | null | undefined): string {
+	if (!services) return "";
+	try {
+		const parsed = JSON.parse(services);
+		if (Array.isArray(parsed)) return parsed.join(", ");
+	} catch {
+		// fall through — treat as CSV
+	}
+	return services
+		.split(",")
+		.map((s) => s.trim())
+		.filter(Boolean)
+		.join(", ");
+}
 
 const props = defineProps<{
 	week: Date;
@@ -153,36 +209,62 @@ const sessions = ref<SessionDetails[]>([]);
 
 watch(
 	() => [props.week, props.filter, access.value, userId.value],
-	() => { void refreshSessions(); },
+	() => {
+		void refreshSessions();
+	},
 	{ immediate: true, deep: true }
 );
 
 async function refreshSessions() {
 	const queryBase = { date: props.week.toISOString() };
 
-	if (!access.value) { sessions.value = []; return; }
+	if (!access.value) {
+		sessions.value = [];
+		return;
+	}
 
-	if (access.value[AccessPermission.ADMIN] || access.value[AccessPermission.USER_SERVICE]) {
-		const query = { ...queryBase, filter: props.filter?.length ? props.filter : undefined };
-		const { data } = await useFetch<SessionDetails[]>("/api/session/schedule/all", {
-			method: "GET", query, default: () => [],
-		});
+	if (
+		access.value[AccessPermission.ADMIN] ||
+		access.value[AccessPermission.USER_SERVICE]
+	) {
+		const query = {
+			...queryBase,
+			filter: props.filter?.length ? props.filter : undefined,
+		};
+		const { data } = await useFetch<SessionDetails[]>(
+			"/api/session/schedule/all",
+			{
+				method: "GET",
+				query,
+				default: () => [],
+			}
+		);
 		sessions.value = data.value ?? [];
 		return;
 	}
 
 	if (access.value[AccessPermission.THERAPIST] && userId.value) {
-		const { data } = await useFetch<SessionDetails[]>("/api/session/schedule/therapist", {
-			method: "GET", query: { ...queryBase, userId: userId.value }, default: () => [],
-		});
+		const { data } = await useFetch<SessionDetails[]>(
+			"/api/session/schedule/therapist",
+			{
+				method: "GET",
+				query: { ...queryBase, userId: userId.value },
+				default: () => [],
+			}
+		);
 		sessions.value = data.value ?? [];
 		return;
 	}
 
 	if (userId.value) {
-		const { data } = await useFetch<SessionDetails[]>("/api/session/schedule/patient", {
-			method: "GET", query: { ...queryBase, userId: userId.value }, default: () => [],
-		});
+		const { data } = await useFetch<SessionDetails[]>(
+			"/api/session/schedule/patient",
+			{
+				method: "GET",
+				query: { ...queryBase, userId: userId.value },
+				default: () => [],
+			}
+		);
 		sessions.value = data.value ?? [];
 		return;
 	}
@@ -201,7 +283,9 @@ const thisWeekSessions = computed(() => {
 	}
 
 	for (let i = 0; i < grouped.length; i++) {
-		grouped[i]?.sort((a, b) => new Date(a.time).getTime() - new Date(b.time).getTime());
+		grouped[i]?.sort(
+			(a, b) => new Date(a.time).getTime() - new Date(b.time).getTime()
+		);
 	}
 
 	return grouped;
@@ -218,10 +302,9 @@ function getWeekDayIndex(date: Date): number {
 	return (date.getDay() + 6) % 7;
 }
 
-
-const { data: referrals } = await useFetch<any[]>('/api/session/referrals', {
-    default: () => [],
-})
+const { data: referrals } = await useFetch<any[]>("/api/session/referrals", {
+	default: () => [],
+});
 
 const combinedReferrals = computed(() => {
 	const grouped: ReferralItem[][] = [[], [], [], [], []];
@@ -248,6 +331,7 @@ const combinedReferrals = computed(() => {
 				time: new Date(r.scheduledDate).toISOString(),
 				duration: 60,
 				patient: r.patient,
+				services: r.services,
 				therapyRecommendation: r.therapyRecommendation,
 				therapistType: r.therapistType,
 				isReferral: true,
@@ -259,14 +343,14 @@ const combinedReferrals = computed(() => {
 });
 
 const referralColors = [
-	{ bg: '#bfdbfe', text: '#1e3a5f' },
-	{ bg: '#bbf7d0', text: '#14532d' },
-	{ bg: '#fde68a', text: '#713f12' },
-	{ bg: '#fecaca', text: '#7f1d1d' },
-	{ bg: '#e9d5ff', text: '#4c1d95' },
-	{ bg: '#fed7aa', text: '#7c2d12' },
-	{ bg: '#a5f3fc', text: '#164e63' },
-	{ bg: '#fbcfe8', text: '#831843' },
+	{ bg: "#bfdbfe", text: "#1e3a5f" },
+	{ bg: "#bbf7d0", text: "#14532d" },
+	{ bg: "#fde68a", text: "#713f12" },
+	{ bg: "#fecaca", text: "#7f1d1d" },
+	{ bg: "#e9d5ff", text: "#4c1d95" },
+	{ bg: "#fed7aa", text: "#7c2d12" },
+	{ bg: "#a5f3fc", text: "#164e63" },
+	{ bg: "#fbcfe8", text: "#831843" },
 ];
 
 const colorMap = new Map<string, { bg: string; text: string }>();
@@ -285,54 +369,14 @@ function selectReferral(session: ReferralItem) {
 }
 
 function formatReferralTime(isoTime: string): string {
-	return new Date(isoTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+	return new Date(isoTime).toLocaleTimeString([], {
+		hour: "2-digit",
+		minute: "2-digit",
+	});
 }
 
-const startHr = computed(() => {
-	let earliest = 23;
-	let found = false;
-
-	for (const day of thisWeekSessions.value) {
-		for (const session of day) {
-			found = true;
-			earliest = Math.min(earliest, new Date(session.time).getHours());
-		}
-	}
-
-	for (const day of combinedReferrals.value) {
-		for (const session of day) {
-			found = true;
-			earliest = Math.min(earliest, new Date(session.time).getHours());
-		}
-	}
-
-	return found ? earliest : 8;
-});
-
-const endHr = computed(() => {
-	let latest = 0;
-	let found = false;
-
-	for (const day of thisWeekSessions.value) {
-		for (const session of day) {
-			found = true;
-			const start = new Date(session.time);
-			const end = new Date(start.getTime() + session.duration * 60 * 1000);
-			latest = Math.max(latest, end.getHours() + (end.getMinutes() > 0 ? 1 : 0));
-		}
-	}
-
-	for (const day of combinedReferrals.value) {
-		for (const session of day) {
-			found = true;
-			const start = new Date(session.time);
-			const end = new Date(start.getTime() + session.duration * 60 * 1000);
-			latest = Math.max(latest, end.getHours() + (end.getMinutes() > 0 ? 1 : 0));
-		}
-	}
-
-	return found ? Math.max(latest, startHr.value + 1) : 17;
-});
+const startHr = computed(() => 9);
+const endHr = computed(() => 17);
 
 const hours = computed(() => {
 	const list: number[] = [];
@@ -346,7 +390,8 @@ const pixelsPer15Min = 26;
 
 function getSessionTop(session: { time: string | Date }): string {
 	const date = new Date(session.time);
-	const minutesFromTop = (date.getHours() - startHr.value) * 60 + date.getMinutes();
+	const minutesFromTop =
+		(date.getHours() - startHr.value) * 60 + date.getMinutes();
 	return `${(minutesFromTop / 15) * pixelsPer15Min}px`;
 }
 

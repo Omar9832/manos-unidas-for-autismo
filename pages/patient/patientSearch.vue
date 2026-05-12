@@ -1,5 +1,12 @@
 <template>
 	<div class="font-sc-encode p-4">
+		<button
+			type="button"
+			class="mb-4 inline-flex items-center text-sm text-gray-600 hover:text-gray-900"
+			@click="$router.back()"
+		>
+			← Back
+		</button>
 		<!-- Header + Search -->
 		<div class="mb-4 flex items-center">
 			<h1 class="font-cormorant-garamond text-2xl font-bold">
@@ -28,6 +35,9 @@
 					<th class="px-4 py-2 text-left">Name</th>
 					<th class="px-4 py-2 text-left">Age</th>
 					<th class="px-4 py-2 text-left">Gender</th>
+					<th v-if="isEvaluator" class="px-4 py-2 text-left">
+						Refer to Therapist
+					</th>
 				</tr>
 			</thead>
 
@@ -35,16 +45,57 @@
 				<tr
 					v-for="ref in filteredReferrals"
 					:key="ref.id"
-					class="cursor-pointer border-t hover:bg-gray-100"
-					@click="openModal(ref)"
+					class="border-t hover:bg-gray-100"
 				>
-					<td class="px-4 py-2">{{ ref.patient.name }}</td>
-					<td class="px-4 py-2">{{ ref.patient.age ?? "—" }}</td>
-					<td class="px-4 py-2">{{ ref.patient.gender ?? "—" }}</td>
+					<td
+						class="cursor-pointer px-4 py-2"
+						@click="openModal(ref)"
+					>
+						{{ ref.patient.name }}
+					</td>
+					<td
+						class="cursor-pointer px-4 py-2"
+						@click="openModal(ref)"
+					>
+						{{ ref.patient.age ?? "—" }}
+					</td>
+					<td
+						class="cursor-pointer px-4 py-2"
+						@click="openModal(ref)"
+					>
+						{{ ref.patient.gender ?? "—" }}
+					</td>
+					<td v-if="isEvaluator" class="px-4 py-2">
+						<div class="flex items-center gap-2">
+							<input
+								v-model="referralInputs[ref.id]"
+								type="text"
+								placeholder="Therapist type..."
+								class="flex-1 rounded border border-gray-300 px-2 py-1 text-sm focus:outline-none"
+								@click.stop
+							/>
+							<button
+								type="button"
+								:disabled="
+									!referralInputs[ref.id] ||
+									referralSubmitting[ref.id]
+								"
+								class="rounded bg-blue-600 px-3 py-1 text-sm text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-400"
+								@click.stop="submitReferral(ref)"
+							>
+								{{
+									referralSubmitting[ref.id] ? "..." : "Refer"
+								}}
+							</button>
+						</div>
+					</td>
 				</tr>
 
 				<tr v-if="!filteredReferrals.length" class="border-t">
-					<td colspan="3" class="px-4 py-2 text-center">
+					<td
+						:colspan="isEvaluator ? 4 : 3"
+						class="px-4 py-2 text-center"
+					>
 						No patients found.
 					</td>
 				</tr>
@@ -67,7 +118,7 @@
 				contactPref: selectedItem.patient.contactPref,
 
 				diagnosed: selectedItem.patient.diagnosed,
-				sponsorId: selectedItem.patient.sponsorId
+				sponsorId: selectedItem.patient.sponsorId,
 			}"
 			:therapist="selectedItem.therapist"
 			:therapyRecommendation="selectedItem.therapyRecommendation"
@@ -79,12 +130,19 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from "vue";
+import { ref, computed, reactive } from "vue";
 import { Search } from "lucide-vue-next";
 import PatientModal from "~/components/therapy/PatientModal.vue";
+import { AccessPermission } from "~/types/permissions";
 
 /* AUTH */
 const { userId } = useAuthState();
+const access = useCookie<Record<AccessPermission, boolean> | null>(
+	"AccessPermission"
+);
+const isEvaluator = computed(
+	() => access.value?.[AccessPermission.EVALUATOR] === true
+);
 
 /* STATE */
 const searchQuery = ref("");
@@ -99,9 +157,7 @@ const filteredReferrals = computed(() => {
 	if (!referrals.value) return [];
 
 	return referrals.value.filter((r: any) =>
-		r.patient.name
-			.toLowerCase()
-			.includes(searchQuery.value.toLowerCase())
+		r.patient.name.toLowerCase().includes(searchQuery.value.toLowerCase())
 	);
 });
 
@@ -109,5 +165,31 @@ const filteredReferrals = computed(() => {
 function openModal(ref: any) {
 	selectedItem.value = ref;
 	is_clicked.value = true;
+}
+
+/* REFER TO THERAPIST */
+const referralInputs = reactive<Record<string, string>>({});
+const referralSubmitting = reactive<Record<string, boolean>>({});
+
+async function submitReferral(ref: any) {
+	const therapistType = (referralInputs[ref.id] ?? "").trim();
+	if (!therapistType) return;
+	referralSubmitting[ref.id] = true;
+	try {
+		const body: Record<string, string> = {
+			therapistType,
+			therapyRecommendation: "",
+			appointmentRequestId: ref.id,
+		};
+		if (ref.patient.id) body.patientId = ref.patient.id;
+		await $fetch("/api/therapistReferral", { method: "POST", body });
+		referralInputs[ref.id] = "";
+		alert("Referral submitted.");
+	} catch (err) {
+		console.error(err);
+		alert("Failed to submit referral.");
+	} finally {
+		referralSubmitting[ref.id] = false;
+	}
 }
 </script>

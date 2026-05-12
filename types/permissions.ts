@@ -40,6 +40,7 @@ const pageAccessMap: { [routeName: string]: AccessPermission } = {
 	"patient-viewContactForms": AccessPermission.STAFF,
 	// Therapist Pages
 	"dashboard-therapistDashboard": AccessPermission.THERAPIST,
+	"dashboard-therapistAvailability": AccessPermission.THERAPIST,
 	// User Service Pages
 	"dashboard-userServiceDashboard": AccessPermission.USER_SERVICE,
 	"userService-viewAppointmentRequests": AccessPermission.USER_SERVICE,
@@ -86,12 +87,40 @@ const apiAccessMap: {
 	"/api/session/types": {
 		GET: AccessPermission.USER_SERVICE || AccessPermission.ADMIN,
 	},
+	"/api/session/therapists": {
+		GET: AccessPermission.USER_SERVICE,
+	},
 	"/api/evaluator/availability": {
+		GET: AccessPermission.EVALUATOR,
+		PUT: AccessPermission.EVALUATOR,
+	},
+	"/api/evaluator/unavailability": {
 		GET: AccessPermission.EVALUATOR,
 		PUT: AccessPermission.EVALUATOR,
 	},
 	"/api/evaluator/myAppointments": {
 		GET: AccessPermission.EVALUATOR,
+	},
+	"/api/evaluator/myPatients": {
+		GET: AccessPermission.EVALUATOR,
+	},
+	"/api/therapist/availability": {
+		GET: AccessPermission.THERAPIST,
+		PUT: AccessPermission.THERAPIST,
+	},
+	"/api/therapist/unavailability": {
+		GET: AccessPermission.THERAPIST,
+		PUT: AccessPermission.THERAPIST,
+	},
+	"/api/therapist/[id]/availability": {
+		GET: AccessPermission.USER_SERVICE,
+	},
+	"/api/therapistReferral": {
+		GET: AccessPermission.USER_SERVICE,
+		POST: AccessPermission.EVALUATOR,
+	},
+	"/api/therapistReferral/[id]": {
+		PUT: AccessPermission.USER_SERVICE,
 	},
 };
 

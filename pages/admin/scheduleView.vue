@@ -2,6 +2,7 @@
 schedule view page, clicking the buttons changes the week that's being displayed -->
 <template>
 	<div class="font-sc-encode pb-8">
+		<button type="button" class="mb-4 inline-flex items-center text-sm text-gray-600 hover:text-gray-900 mx-10" @click="$router.back()">← Back</button>
 		<!-- Filter modal window -->
 		<FilterAppointments
 			v-if="showFilterWindow"

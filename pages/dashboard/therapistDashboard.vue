@@ -1,8 +1,11 @@
 <template>
-	<DashboardButtonGrid :buttons="therapistButtons" />
+	<div>
+		<button type="button" class="mb-4 inline-flex items-center text-sm text-gray-600 hover:text-gray-900 ml-4" @click="$router.back()">← Back</button>
+		<DashboardButtonGrid :buttons="therapistButtons" />
+	</div>
 </template>
 <script lang="ts" setup>
-import { Calendar, Users, FileText } from "lucide-vue-next";
+import { Calendar, Clock, Users } from "lucide-vue-next";
 import { useDashboardGuard } from "~/composables/auth/useDashboardGuard";
 
 useDashboardGuard("THERAPIST");
@@ -14,14 +17,14 @@ const therapistButtons = [
 		label: "VIEW SCHEDULE",
 	},
 	{
+		path: "/therapistAvailability",
+		icon: Clock,
+		label: "MY AVAILABILITY",
+	},
+	{
 		path: { name: "patient-patientSearch" },
 		icon: Users,
 		label: "VIEW PATIENTS",
-	},
-	{
-		path: "/viewContactForms",
-		icon: FileText,
-		label: "VIEW NEW CONTACT FORMS",
 	},
 ];
 </script>

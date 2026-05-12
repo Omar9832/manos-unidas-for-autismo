@@ -1,5 +1,8 @@
 <template>
-	<DashboardButtonGrid :buttons="patientButtons" />
+	<div>
+		<button type="button" class="mb-4 inline-flex items-center text-sm text-gray-600 hover:text-gray-900 ml-4" @click="$router.back()">← Back</button>
+		<DashboardButtonGrid :buttons="patientButtons" />
+	</div>
 </template>
 
 <script lang="ts" setup>

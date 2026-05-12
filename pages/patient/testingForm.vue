@@ -2,6 +2,7 @@
 	<div class="font-karla">
 		<div class="flex h-auto place-content-center overflow-y-auto">
 			<div class="flex-col flex-wrap font-light md:w-180">
+				<button type="button" class="mb-4 inline-flex items-center text-sm text-gray-600 hover:text-gray-900 ml-5 sm:ml-0" @click="$router.back()">← Back</button>
 				<h1 class="mt-5 ml-5 text-4xl sm:mr-5 sm:ml-0">
 					Patient Contact Form
 				</h1>

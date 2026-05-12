@@ -1,5 +1,6 @@
 <template>
 	<div class="font-sc-encode p-4">
+		<button type="button" class="mb-4 inline-flex items-center text-sm text-gray-600 hover:text-gray-900" @click="$router.back()">← Back</button>
 		<!-- Dashboard Header -->
 		<div class="mb-4 flex flex-row items-center">
 			<h1 class="font-cormorant-garamond text-nowrap text-3xl font-bold">

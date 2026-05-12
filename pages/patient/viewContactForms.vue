@@ -1,6 +1,7 @@
 <template>
 	<div class="font-sc-encode m-5 flex justify-center">
 		<div class="flex flex-col gap-10">
+			<button type="button" class="mb-4 inline-flex items-center text-sm text-gray-600 hover:text-gray-900" @click="$router.back()">← Back</button>
 			<div
 				class="md:w-200 flex w-4/5 flex-col justify-between md:flex-row"
 			>

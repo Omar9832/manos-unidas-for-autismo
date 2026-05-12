@@ -1,6 +1,7 @@
 <template>
 	<div class="mt-[50px] flex justify-center p-5">
 		<div class="w-full max-w-4xl">
+			<button type="button" class="mb-4 inline-flex items-center text-sm text-gray-600 hover:text-gray-900" @click="$router.back()">← Back</button>
 			<h1 class="mb-8 text-center text-3xl font-bold">
 				Create New Account
 			</h1>

@@ -23,5 +23,13 @@ export default defineEventHandler(async (event) => {
 		select: { scheduledDate: true },
 	});
 
-	return { blocks, bookedSlots };
+	const unavailabilities = await prisma.evaluatorUnavailability.findMany({
+		where: {
+			evaluatorId,
+			date: { gte: new Date(now.getFullYear(), now.getMonth(), now.getDate()) },
+		},
+		orderBy: { date: "asc" },
+	});
+
+	return { blocks, bookedSlots, unavailabilities };
 });

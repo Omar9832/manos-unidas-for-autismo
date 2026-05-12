@@ -1,9 +1,12 @@
 <template>
-	<DashboardButtonGrid :buttons="userServiceButtons" />
+	<div>
+		<button type="button" class="mb-4 inline-flex items-center text-sm text-gray-600 hover:text-gray-900 ml-4" @click="$router.back()">← Back</button>
+		<DashboardButtonGrid :buttons="userServiceButtons" />
+	</div>
 </template>
 
 <script lang="ts" setup>
-import { Calendar, Users, FileText, Plus, ClipboardCheck } from "lucide-vue-next";
+import { Calendar, Users, Plus, ClipboardCheck } from "lucide-vue-next";
 
 useDashboardGuard("USER_SERVICE");
 
@@ -17,11 +20,6 @@ const userServiceButtons = [
 		path: "/patientSearch",
 		icon: Users,
 		label: "VIEW PATIENTS",
-	},
-	{
-		path: "/viewContactForms",
-		icon: FileText,
-		label: "VIEW NEW CONTACT FORMS",
 	},
 	{
 		path: "/viewAppointmentRequests",

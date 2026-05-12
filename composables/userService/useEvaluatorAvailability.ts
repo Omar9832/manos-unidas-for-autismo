@@ -8,9 +8,17 @@ type Block = {
 	endMin: number;
 };
 
+type Unavailability = {
+	id: string;
+	date: string;
+	startMin: number | null;
+	endMin: number | null;
+};
+
 type AvailabilityResponse = {
 	blocks: Block[];
 	bookedSlots: { scheduledDate: string }[];
+	unavailabilities?: Unavailability[];
 };
 
 const DAY_INDEX: Record<DayOfWeek, number> = { MON: 1, TUE: 2, WED: 3, THU: 4, FRI: 5 };
@@ -46,9 +54,17 @@ export function useEvaluatorAvailability() {
 		return d;
 	}
 
+	function localDateKey(d: Date): string {
+		const y = d.getFullYear();
+		const mo = String(d.getMonth() + 1).padStart(2, "0");
+		const da = String(d.getDate()).padStart(2, "0");
+		return `${y}-${mo}-${da}`;
+	}
+
 	function slotsForWeekday(dow: DayOfWeek): { date: Date; startMin: number }[] {
 		if (!data.value) return [];
 		const date = nextOccurrenceOf(dow);
+		const dayKey = localDateKey(date);
 		const dayBlocks = data.value.blocks.filter((b) => b.dayOfWeek === dow);
 		const booked = new Set(
 			data.value.bookedSlots
@@ -56,10 +72,19 @@ export function useEvaluatorAvailability() {
 				.filter((d) => d.toDateString() === date.toDateString())
 				.map((d) => d.getHours() * 60 + d.getMinutes())
 		);
+		const dayUnavailable = (data.value.unavailabilities ?? []).filter(
+			(u) => localDateKey(new Date(u.date)) === dayKey
+		);
+		const isAllDayOff = dayUnavailable.some((u) => u.startMin === null || u.endMin === null);
+		if (isAllDayOff) return [];
 		const out: { date: Date; startMin: number }[] = [];
 		for (const b of dayBlocks) {
 			for (let m = b.startMin; m + 60 <= b.endMin; m += 60) {
 				if (booked.has(m)) continue;
+				const overlapsOff = dayUnavailable.some(
+					(u) => u.startMin !== null && u.endMin !== null && m < u.endMin && m + 60 > u.startMin
+				);
+				if (overlapsOff) continue;
 				const slotDate = new Date(date);
 				slotDate.setHours(Math.floor(m / 60), m % 60, 0, 0);
 				out.push({ date: slotDate, startMin: m });

@@ -1,6 +1,7 @@
 <template>
 	<div v-if="loggedin" class="mt-[50px] flex justify-center p-5">
 		<div class="h-[1150px] w-full max-w-4xl">
+			<button type="button" class="mb-4 inline-flex items-center text-sm text-gray-600 hover:text-gray-900" @click="$router.back()">← Back</button>
 			<div class="flex justify-center">
 				<h1 class="mb-[30px] text-[40px]">Request Appointment Form</h1>
 			</div>

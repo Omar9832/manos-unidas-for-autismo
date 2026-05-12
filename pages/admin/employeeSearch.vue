@@ -1,5 +1,6 @@
 <template>
 	<div class="font-sc-encode p-4">
+		<button type="button" class="mb-4 inline-flex items-center text-sm text-gray-600 hover:text-gray-900" @click="$router.back()">← Back</button>
 		<!-- Header + Search -->
 		<div class="mb-4 flex items-center">
 			<h1 class="font-cormorant-garamond text-2xl font-bold">

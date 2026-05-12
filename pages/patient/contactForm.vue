@@ -4,6 +4,7 @@
 		<!--div container for the contact form-->
 		<div class="flex h-auto place-content-center overflow-y-auto">
 			<div class="md:w-180 flex-col flex-wrap font-light">
+				<button type="button" class="mb-4 inline-flex items-center text-sm text-gray-600 hover:text-gray-900 ml-5 sm:ml-0" @click="$router.back()">← Back</button>
 				<!--Title of contact form-->
 				<h1 class="ml-5 mt-5 text-4xl sm:ml-0 sm:mr-5">
 					Patient Contact Form

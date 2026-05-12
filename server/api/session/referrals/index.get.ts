@@ -1,35 +1,78 @@
 import { prisma } from "~/server/utils/prisma";
+import { AccessPermission } from "~/types/permissions";
 
-type TherapistReferralFindManyDelegate = {
-	findMany: () => Promise<unknown>;
-};
+export default defineEventHandler(async (event) => {
+	const userId = getCookie(event, "userId");
+	const access = event.context.permissions ?? {};
 
-function getTherapistReferralDelegate(): TherapistReferralFindManyDelegate {
-	const delegate = (prisma as unknown as Record<string, unknown>)[
-		"therapistReferral"
-	];
+	const isEvaluator = access[AccessPermission.EVALUATOR] === true;
+	const isAdmin = access[AccessPermission.ADMIN] === true;
+	const isUserService = access[AccessPermission.USER_SERVICE] === true;
 
-	if (!delegate || typeof delegate !== "object") {
-		throw createError({
-			statusCode: 500,
-			statusMessage:
-				"TherapistReferral model is not available in Prisma client.",
-		});
+	const where: Record<string, unknown> = {
+		scheduledDate: { not: null },
+	};
+	if (isEvaluator && !isAdmin && !isUserService && userId) {
+		where.evaluatorId = userId;
 	}
 
-	const typed = delegate as Partial<TherapistReferralFindManyDelegate>;
-	if (typeof typed.findMany !== "function") {
-		throw createError({
-			statusCode: 500,
-			statusMessage:
-				"TherapistReferral model is not available in Prisma client.",
-		});
-	}
+	const requests = await prisma.appointmentRequest.findMany({
+		where,
+		orderBy: { scheduledDate: "asc" },
+		include: {
+			Patient: {
+				include: {
+					User: {
+						include: {
+							User: true,
+						},
+					},
+				},
+			},
+		},
+	});
 
-	return typed as TherapistReferralFindManyDelegate;
-}
+	return requests.map((r) => {
+		const linkedPatient = r.Patient;
+		const nonEmployee = linkedPatient?.User ?? null;
+		const userRow = nonEmployee?.User ?? null;
 
-export default defineEventHandler(async () => {
-	const therapistReferral = getTherapistReferralDelegate();
-	return await therapistReferral.findMany();
+		const firstName = userRow?.fName ?? r.firstName;
+		const lastName = userRow?.lName ?? r.lastName;
+		const fullName = [firstName, lastName].filter(Boolean).join(" ").trim();
+
+		let age: number | null = null;
+		if (nonEmployee?.dob) {
+			const dob = new Date(nonEmployee.dob);
+			const now = new Date();
+			age = now.getFullYear() - dob.getFullYear();
+			const m = now.getMonth() - dob.getMonth();
+			if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) age -= 1;
+		}
+
+		return {
+			id: r.id,
+			scheduledDate: r.scheduledDate,
+			services: r.services,
+			createdAt: r.createdAt,
+			therapistType: null,
+			therapyRecommendation: null,
+			therapist: null,
+			patient: {
+				id: linkedPatient?.id ?? null,
+				firstName,
+				lastName,
+				name: fullName,
+				age,
+				gender: nonEmployee?.gender ?? null,
+				identification: linkedPatient?.identification ?? r.domRepId,
+				email: userRow?.email ?? r.email,
+				phone: userRow?.phone ?? r.phone,
+				whatsApp: userRow?.whatsApp ?? r.whatsApp,
+				contactPref: userRow?.contactPref ?? null,
+				diagnosed: linkedPatient?.diagnosed ?? null,
+				sponsorId: linkedPatient?.sponsorId ?? null,
+			},
+		};
+	});
 });

@@ -26,6 +26,9 @@ model User {
   TherapistReferralsAsEvaluator TherapistReferral[] @relation("EvaluatorReferrals")
   loggedInRequests LoggedInRequest[]
   Availability EvaluatorAvailability[] @relation("EvaluatorAvailability")
+  Unavailabilities EvaluatorUnavailability[] @relation("EvaluatorUnavailability")
+  TherapistAvailability TherapistAvailability[] @relation("TherapistAvailability")
+  TherapistUnavailabilities TherapistUnavailability[] @relation("TherapistUnavailability")
 }
 
 model NonEmployee {
@@ -318,7 +321,6 @@ model LoggedInRequest {
 
 
 }
-
 enum DayOfWeek {
   MON
   TUE
@@ -336,4 +338,39 @@ model EvaluatorAvailability {
   Evaluator   User      @relation("EvaluatorAvailability", fields: [evaluatorId], references: [id], onDelete: Cascade)
 
   @@index([evaluatorId, dayOfWeek])
+}
+
+model EvaluatorUnavailability {
+  id          String   @id @default(cuid())
+  evaluatorId String
+  date        DateTime
+  startMin    Int?
+  endMin      Int?
+  createdAt   DateTime @default(now())
+  Evaluator   User     @relation("EvaluatorUnavailability", fields: [evaluatorId], references: [id], onDelete: Cascade)
+
+  @@index([evaluatorId, date])
+}
+
+model TherapistAvailability {
+  id          String    @id @default(uuid())
+  therapistId String
+  dayOfWeek   DayOfWeek
+  startMin    Int
+  endMin      Int
+  Therapist   User      @relation("TherapistAvailability", fields: [therapistId], references: [id], onDelete: Cascade)
+
+  @@index([therapistId, dayOfWeek])
+}
+
+model TherapistUnavailability {
+  id          String   @id @default(cuid())
+  therapistId String
+  date        DateTime
+  startMin    Int?
+  endMin      Int?
+  createdAt   DateTime @default(now())
+  Therapist   User     @relation("TherapistUnavailability", fields: [therapistId], references: [id], onDelete: Cascade)
+
+  @@index([therapistId, date])
 }
