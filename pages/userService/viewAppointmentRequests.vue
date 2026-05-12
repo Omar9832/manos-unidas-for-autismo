@@ -66,7 +66,7 @@
 import { computed, ref } from "vue";
 import AssignModal from "./assignModal.vue";
 import RefreshButton from "./refreshButton.vue";
-import { useFetch, useCookie } from "#imports";
+import { useFetch, useCookie } from "nuxt/app";
 import { AccessPermission } from "~/types/permissions";
 
 const access = useCookie<Record<AccessPermission, boolean> | null>(
