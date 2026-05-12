@@ -87,18 +87,7 @@ const goToProfile = async (id: string) => {
 
 const searchQuery = ref("");
 
-// Fetch patients from API
-const { data: usersData, error } = await getUsers();
-
-async function getUsers() {
-	if (access.value?.[AccessPermission.ADMIN]) {
-		return useFetch<User[]>("/api/search/employees");
-	}
-	return {
-		data: { value: [] },
-		error: "User not authorized to view employees",
-	};
-}
+const { data: usersData, error } = await useFetch<User[]>("/api/search/employees");
 
 // Filter Employees on search query
 const filteredUsers = computed(() => {

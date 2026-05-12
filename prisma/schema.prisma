@@ -25,6 +25,7 @@ model User {
   TherapistReferralsAsTherapist TherapistReferral[] @relation("TherapistReferrals")
   TherapistReferralsAsEvaluator TherapistReferral[] @relation("EvaluatorReferrals")
   loggedInRequests LoggedInRequest[]
+  Availability EvaluatorAvailability[] @relation("EvaluatorAvailability")
 }
 
 model NonEmployee {
@@ -266,11 +267,11 @@ model AppointmentRequest {
   whatsApp   String
   domRepId   String
 
-  serviceType   ServiceType
-  scheduledDate DateTime
+  services   String // store selected services as JSON or CSV
+  scheduledDate DateTime?
 
-  patientId String
-  Patient   Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  patientId String?
+  Patient   Patient? @relation(fields: [patientId], references: [id], onDelete: Cascade)
 
   evaluatorId String?
   Evaluator   User? @relation("EvaluatorRequests", fields: [evaluatorId], references: [id], onDelete: Cascade)
@@ -315,5 +316,24 @@ model LoggedInRequest {
   userId    String
   User      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  
+
+}
+
+enum DayOfWeek {
+  MON
+  TUE
+  WED
+  THU
+  FRI
+}
+
+model EvaluatorAvailability {
+  id          String    @id @default(uuid())
+  evaluatorId String
+  dayOfWeek   DayOfWeek
+  startMin    Int
+  endMin      Int
+  Evaluator   User      @relation("EvaluatorAvailability", fields: [evaluatorId], references: [id], onDelete: Cascade)
+
+  @@index([evaluatorId, dayOfWeek])
 }

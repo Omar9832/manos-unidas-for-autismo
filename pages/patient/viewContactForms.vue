@@ -25,8 +25,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onMounted } from "vue";
-import { $fetch } from "ofetch";
+import { ref, watch } from "vue";
 
 interface Patient {
 	fName: string;
@@ -52,24 +51,12 @@ const columns = [
 
 const sortOptions = ["SSN", "Last Name"];
 const sortBy = ref("");
-const processingPatients = ref<Patient[]>([]);
 
-async function getPatients() {
-	try {
-		const response = await $fetch<Patient[]>("/api/contactForm/viewForm", {
-			method: "GET",
-			params: { term: "PROCESSING" },
-		});
+const { data: patientsData } = await useFetch<Patient[]>("/api/contactForm/viewForm", {
+	query: { term: "PROCESSING" },
+});
 
-		processingPatients.value = response;
-
-		if (!response) {
-			throw new Error("Could not submit form");
-		}
-	} catch {
-		console.log("Could not submit form");
-	}
-}
+const processingPatients = ref<Patient[]>(patientsData.value ?? []);
 
 function sort(category: string) {
 	if (category === "Last Name")
@@ -86,9 +73,5 @@ function sort(category: string) {
 
 watch(sortBy, (newSortBy) => {
 	sort(newSortBy);
-});
-
-onMounted(() => {
-	getPatients();
 });
 </script>

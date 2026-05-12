@@ -6,15 +6,15 @@ export default defineEventHandler(async (event) => {
 	const isLoggedIn = !body.firstName;
 	console.log("wooooo");
 	if (!isLoggedIn) {
-		const request = await prisma.request.create({
+		const request = await prisma.appointmentRequest.create({
 			data: {
 				firstName: body.firstName,
 				middleName: body.middleName || null,
 				lastName: body.lastName,
 				email: body.email,
 				phone: body.phone,
-				whatsapp: body.whatsapp,
-				idNumber: body.idNumber,
+				whatsApp: body.whatsApp,
+				domRepId: body.domRepId,
 				services: JSON.stringify(body.services || []),
 			},
 		});

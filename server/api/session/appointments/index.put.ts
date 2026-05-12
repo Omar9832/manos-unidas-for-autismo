@@ -4,7 +4,7 @@ import { prisma } from "~/server/utils/prisma";
 type AppointmentRequestUpdateDelegate = {
 	update: (args: {
 		where: { id: string };
-		data: { Evaluator: { connect: { id: string } } };
+		data: { Evaluator: { connect: { id: string } }; scheduledDate?: Date };
 	}) => Promise<unknown>;
 };
 
@@ -36,6 +36,7 @@ function getAppointmentRequestUpdateDelegate(): AppointmentRequestUpdateDelegate
 const assignEvaluatorSchema = z.object({
 	appointmentRequestId: z.string().min(1),
 	evaluatorId: z.string().min(1),
+	scheduledDate: z.string().datetime().optional(),
 });
 
 async function resolveEvaluatorExists(evaluatorId: string) {
@@ -49,23 +50,31 @@ async function resolveEvaluatorExists(evaluatorId: string) {
 
 async function assignEvaluator(
 	appointmentRequestId: string,
-	evaluatorId: string
+	evaluatorId: string,
+	scheduledDate?: string
 ) {
 	const appointmentRequest = getAppointmentRequestUpdateDelegate();
 
+	const data: {
+		Evaluator: { connect: { id: string } };
+		scheduledDate?: Date;
+	} = {
+		Evaluator: { connect: { id: evaluatorId } },
+	};
+
+	if (scheduledDate) {
+		data.scheduledDate = new Date(scheduledDate);
+	}
+
 	return await appointmentRequest.update({
 		where: { id: appointmentRequestId },
-		data: {
-			Evaluator: { connect: { id: evaluatorId } },
-		},
+		data,
 	});
 }
 
 export default defineEventHandler(async (event) => {
-	const { appointmentRequestId, evaluatorId } = await validateBody(
-		event,
-		assignEvaluatorSchema
-	);
+	const { appointmentRequestId, evaluatorId, scheduledDate } =
+		await validateBody(event, assignEvaluatorSchema);
 
 	const evaluatorExists = await resolveEvaluatorExists(evaluatorId);
 	if (!evaluatorExists) {
@@ -76,7 +85,11 @@ export default defineEventHandler(async (event) => {
 	}
 
 	try {
-		return await assignEvaluator(appointmentRequestId, evaluatorId);
+		return await assignEvaluator(
+			appointmentRequestId,
+			evaluatorId,
+			scheduledDate
+		);
 	} catch (e) {
 		handlePrismaError(e);
 	}

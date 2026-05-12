@@ -81,6 +81,14 @@ export default defineNuxtConfig({
 					path: "/assignNeuroSpecialist",
 					file: "~/pages/userService/assignNeuroSpecialist.vue",
 				},
+				"dashboard-myAppointments": {
+					path: "/myAppointments",
+					file: "~/pages/dashboard/myAppointments.vue",
+				},
+				"dashboard-evaluatorAvailability": {
+					path: "/evaluatorAvailability",
+					file: "~/pages/dashboard/evaluatorAvailability.vue",
+				},
 				// "admin-employeeSearch": {
 				// 	path: "/employeeSearch",
 				// 	file: "~/pages/admin/employeeSearch.vue",

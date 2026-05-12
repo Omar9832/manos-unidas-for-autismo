@@ -91,17 +91,13 @@ const {
 	data: referralData,
 	error,
 	refresh: refreshReferralData,
-} = await getReferralRequests();
-
-async function getReferralRequests() {
-	if (access.value?.[AccessPermission.USER_SERVICE]) {
-		return useFetch<ReferralRequest[]>("/api/session/referrals");
-	}
-	return {
-		data: { value: [] },
-		error: "User not authorized to view referral requests",
+} = access.value?.[AccessPermission.USER_SERVICE]
+	? useFetch<ReferralRequest[]>("/api/session/referrals")
+	: {
+		data: ref([]),
+		error: ref("User not authorized to view referral requests"),
+		refresh: async () => {},
 	};
-}
 
 const referrals = computed(() => referralData?.value ?? []);
 const isAssignModalOpen = ref(false);

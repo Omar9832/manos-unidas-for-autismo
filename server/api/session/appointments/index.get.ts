@@ -5,7 +5,9 @@ type AppointmentRequestFindManyDelegate = {
 };
 
 function getAppointmentRequestDelegate(): AppointmentRequestFindManyDelegate {
-	const delegate = (prisma as unknown as Record<string, unknown>)["request"];
+	const delegate = (prisma as unknown as Record<string, unknown>)[
+		"appointmentRequest"
+	];
 
 	if (!delegate || typeof delegate !== "object") {
 		throw createError({

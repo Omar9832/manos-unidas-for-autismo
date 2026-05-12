@@ -27,7 +27,6 @@
 </template>
 
 <script lang="ts" setup>
-import { $fetch } from "ofetch";
 import { ref } from "#imports";
 
 const email = ref("");

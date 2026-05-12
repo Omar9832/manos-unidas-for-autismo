@@ -491,14 +491,14 @@
 						>Whatsapp: <span class="text-red-500">*</span></label
 					>
 					<input
-						v-model="whatsapp"
+						v-model="whatsApp"
 						class="input h-[40px] w-full rounded-md border border-gray-300 p-2 text-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
 					/>
 					<p
-						v-if="errors.whatsapp"
+						v-if="errors.whatsApp"
 						class="mr-[20px] h-[40px] w-[250px] rounded-md p-2 text-[18px] text-red-500"
 					>
-						{{ errors.whatsapp }}
+						{{ errors.whatsApp }}
 					</p>
 				</div>
 
@@ -507,14 +507,14 @@
 						>ID number: <span class="text-red-500">*</span></label
 					>
 					<input
-						v-model="idNumber"
+						v-model="domRepId"
 						class="input h-[40px] w-full rounded-md border border-gray-300 p-2 text-xl focus:ring-2 focus:ring-blue-500 focus:outline-none"
 					/>
 					<p
-						v-if="errors.idNumber"
+						v-if="errors.domRepId"
 						class="mr-[20px] h-[40px] w-[250px] rounded-md p-2 text-[18px] text-red-500"
 					>
-						{{ errors.idNumber }}
+						{{ errors.domRepId }}
 					</p>
 				</div>
 			</div>
@@ -551,7 +551,7 @@
 
 <script setup lang="ts">
 import { ref, reactive } from "vue";
-import { useFetch, useState, useRouter } from "nuxt/app";
+import { useState, useRouter } from "nuxt/app";
 
 const userId = useState("userId");
 const loggedin = useState("loggedin");
@@ -561,8 +561,8 @@ const middleName = ref("");
 const lastName = ref("");
 const email = ref("");
 const phone = ref("");
-const idNumber = ref("");
-const whatsapp = ref("");
+const domRepId = ref("");
+const whatsApp = ref("");
 const services = ref<string[]>([]);
 
 function toggleService(service: string, checked: boolean) {
@@ -575,8 +575,8 @@ const errors = reactive({
 	lastName: "",
 	email: "",
 	phone: "",
-	whatsapp: "",
-	idNumber: "",
+	whatsApp: "",
+	domRepId: "",
 	services: "",
 });
 
@@ -588,8 +588,8 @@ async function sendRequest() {
 	errors.middleName = "";
 	errors.email = "";
 	errors.phone = "";
-	errors.whatsapp = "";
-	errors.idNumber = "";
+	errors.whatsApp = "";
+	errors.domRepId = "";
 	errors.services = "";
 
 	if (services.value.length == 0) {
@@ -625,18 +625,18 @@ async function sendRequest() {
 		} else {
 			errors.phone = "";
 		}
-		if (whatsapp.value == "") {
-			errors.whatsapp = "Please fill out this field!";
+		if (whatsApp.value == "") {
+			errors.whatsApp = "Please fill out this field!";
 			return;
 		} else {
-			errors.whatsapp = "";
+			errors.whatsApp = "";
 		}
 
-		if (idNumber.value == "") {
-			errors.idNumber = "Please fill out this field!";
+		if (domRepId.value == "") {
+			errors.domRepId = "Please fill out this field!";
 			return;
 		} else {
-			errors.idNumber = "";
+			errors.domRepId = "";
 		}
 
 		if (
@@ -665,28 +665,28 @@ async function sendRequest() {
 		}
 		errors.phone = ""; // after loop
 
-		if (whatsapp.value.length != 10) {
-			errors.whatsapp = "Not a valid WhatsApp number";
+		if (whatsApp.value.length != 10) {
+			errors.whatsApp = "Not a valid WhatsApp number";
 			return;
 		}
 
-		for (let i = 0; i < whatsapp.value.length; i++) {
-			if (!Number.isInteger(Number(whatsapp.value[i]))) {
-				errors.whatsapp = "Not a valid WhatsApp number";
+		for (let i = 0; i < whatsApp.value.length; i++) {
+			if (!Number.isInteger(Number(whatsApp.value[i]))) {
+				errors.whatsApp = "Not a valid WhatsApp number";
 				return;
 			}
 		}
-		errors.whatsapp = "";
+		errors.whatsApp = "";
 
-		if (!validateId(idNumber.value)) {
-			errors.idNumber = "Not a valid Dominican ID";
+		if (!validateId(domRepId.value)) {
+			errors.domRepId = "Not a valid Dominican ID";
 			return;
 		} else {
-			errors.idNumber = "";
+			errors.domRepId = "";
 		}
 
 		try {
-			const res = await useFetch("/api/sendRequest/form", {
+			const res = await $fetch("/api/sendRequest/form", {
 				method: "POST",
 				body: {
 					firstName: firstName.value,
@@ -694,13 +694,13 @@ async function sendRequest() {
 					lastName: lastName.value,
 					email: email.value,
 					phone: phone.value,
-					whatsapp: whatsapp.value,
-					idNumber: idNumber.value,
+					whatsApp: whatsApp.value,
+					domRepId: domRepId.value,
 					services: services.value,
 				},
 			});
 
-			if (res.status.value == "success") {
+			if (res.status == "success") {
 				alert("Request sent successfully!");
 			} else {
 				alert("Failed to send request.");
@@ -713,7 +713,7 @@ async function sendRequest() {
 		router.push("/login");
 	} else {
 		try {
-			const res = await useFetch("/api/sendRequest/form", {
+			const res = await $fetch("/api/sendRequest/form", {
 				method: "POST",
 				body: {
 					services: services.value.length ? services.value : [],
@@ -721,7 +721,7 @@ async function sendRequest() {
 				},
 			});
 
-			if (res.status.value == "success") {
+			if (res.status == "success") {
 				alert("Request sent successfully!");
 			} else {
 				alert("Failed to send request.");

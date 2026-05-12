@@ -3,7 +3,7 @@
 </template>
 <script lang="ts" setup>
 
-import { Calendar, Users, FileText } from "lucide-vue-next";
+import { Calendar, Clock, Users, FileText } from "lucide-vue-next";
 useDashboardGuard("EVALUATOR");
 
 const evaluatorButtons = [
@@ -23,6 +23,16 @@ const evaluatorButtons = [
         icon: FileText,
         label: "VIEW NEW CONTACT FORMS",
     },
-	
+	{
+		path: "/myAppointments",
+		icon: Calendar,
+		label: "MY APPOINTMENTS",
+	},
+	{
+		path: "/evaluatorAvailability",
+		icon: Clock,
+		label: "SET AVAILABILITY",
+	},
+
 ];
 </script>

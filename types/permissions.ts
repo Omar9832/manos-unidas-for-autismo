@@ -64,6 +64,8 @@ const pageAccessMap: { [routeName: string]: AccessPermission } = {
 
 	requestForm: AccessPermission.PUBLIC,
 	"dashboard-evaluatorDashboard": AccessPermission.EVALUATOR,
+	"dashboard-myAppointments": AccessPermission.EVALUATOR,
+	"dashboard-evaluatorAvailability": AccessPermission.EVALUATOR,
 };
 
 const apiAccessMap: {
@@ -83,6 +85,13 @@ const apiAccessMap: {
 	},
 	"/api/session/types": {
 		GET: AccessPermission.USER_SERVICE || AccessPermission.ADMIN,
+	},
+	"/api/evaluator/availability": {
+		GET: AccessPermission.EVALUATOR,
+		PUT: AccessPermission.EVALUATOR,
+	},
+	"/api/evaluator/myAppointments": {
+		GET: AccessPermission.EVALUATOR,
 	},
 };
 

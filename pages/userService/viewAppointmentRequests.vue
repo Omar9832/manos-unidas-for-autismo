@@ -86,17 +86,13 @@ const {
 	data: appointmentData,
 	error,
 	refresh: refreshAppointmentData,
-} = await getAppointments();
-
-async function getAppointments() {
-	if (access.value?.[AccessPermission.USER_SERVICE]) {
-		return useFetch<Appointment[]>("/api/session/appointments");
-	}
-	return {
-		data: { value: [] },
-		error: "User not authorized to view appointment requests",
+} = access.value?.[AccessPermission.USER_SERVICE]
+	? useFetch<Appointment[]>("/api/session/appointments")
+	: {
+		data: ref([]),
+		error: ref("User not authorized to view appointment requests"),
+		refresh: async () => {},
 	};
-}
 
 const appointmentRequests = computed(() => appointmentData?.value ?? []);
 const isAssignModalOpen = ref(false);
