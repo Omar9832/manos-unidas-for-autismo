@@ -17,12 +17,6 @@ const evaluatorButtons = [
 		icon: Users,
 		label: "VIEW PATIENTS",
 	},
-
-	{
-        path: "/viewContactForms",
-        icon: FileText,
-        label: "VIEW NEW CONTACT FORMS",
-    },
 	{
 		path: "/myAppointments",
 		icon: Calendar,

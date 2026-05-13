@@ -41,6 +41,7 @@ const pageAccessMap: { [routeName: string]: AccessPermission } = {
 	// Therapist Pages
 	"dashboard-therapistDashboard": AccessPermission.THERAPIST,
 	"dashboard-therapistAvailability": AccessPermission.THERAPIST,
+	"dashboard-myTherapistAppointments": AccessPermission.THERAPIST,
 	// User Service Pages
 	"dashboard-userServiceDashboard": AccessPermission.USER_SERVICE,
 	"userService-viewAppointmentRequests": AccessPermission.USER_SERVICE,
@@ -114,6 +115,16 @@ const apiAccessMap: {
 	},
 	"/api/therapist/[id]/availability": {
 		GET: AccessPermission.USER_SERVICE,
+	},
+	"/api/therapist/myAppointments": {
+		GET: AccessPermission.THERAPIST,
+	},
+	"/api/session/appointments/[id]": {
+		PATCH: AccessPermission.EVALUATOR,
+		DELETE: AccessPermission.USER_SERVICE,
+	},
+	"/api/session/[id]": {
+		PATCH: AccessPermission.THERAPIST,
 	},
 	"/api/therapistReferral": {
 		GET: AccessPermission.USER_SERVICE,

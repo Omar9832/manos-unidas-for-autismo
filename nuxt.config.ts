@@ -85,6 +85,10 @@ export default defineNuxtConfig({
 					path: "/myAppointments",
 					file: "~/pages/dashboard/myAppointments.vue",
 				},
+				"dashboard-myTherapistAppointments": {
+					path: "/myTherapistAppointments",
+					file: "~/pages/dashboard/myTherapistAppointments.vue",
+				},
 				"dashboard-evaluatorAvailability": {
 					path: "/evaluatorAvailability",
 					file: "~/pages/dashboard/evaluatorAvailability.vue",

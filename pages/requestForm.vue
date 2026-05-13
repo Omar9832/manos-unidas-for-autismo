@@ -11,11 +11,12 @@
 					<input
 						type="checkbox"
 						@change="
-							(e) =>
-								toggleService(
+							(e) => {
+								return toggleService(
 									'First interview',
 									(e.target as HTMLInputElement).checked
 								)
+							}
 						"
 					/>
 					First interview (Entrevista inicial)
@@ -29,6 +30,7 @@
 				<div class="mb-[20px] ml-[40px] flex flex-col gap-y-[20px]">
 					<div class="flex flex-row gap-x-[10px]">
 						<input
+							:disabled="firstInterview"
 							type="checkbox"
 							@change="
 								(e) =>
@@ -280,9 +282,11 @@
 				<div class="mb-[20px] ml-[40px] flex flex-col gap-y-[20px]">
 					<div class="flex flex-row gap-x-[10px]">
 						<input
+						
 							type="checkbox"
 							value="Early intervention"
 							v-model="services"
+							:disabled="firstInterview"
 						/>
 						Early Intervention (Intervención temprana)
 					</div>
@@ -292,6 +296,7 @@
 							type="checkbox"
 							value="Behavior therapy"
 							v-model="services"
+							:disabled="firstInterview"
 						/>
 						Behavior Therapy (Terapia conductual)
 					</div>
@@ -301,6 +306,7 @@
 							type="checkbox"
 							value="Occupational therapy"
 							v-model="services"
+							:disabled="firstInterview"
 						/>
 						Occupational Therapy (Terapia ocupacional)
 					</div>
@@ -310,6 +316,7 @@
 							type="checkbox"
 							value="Lanugaue therapy"
 							v-model="services"
+							:disabled="firstInterview"
 						/>
 						Language Therapy (Terapia del lenguaje)
 					</div>
@@ -318,6 +325,7 @@
 							type="checkbox"
 							value="Learning therapy"
 							v-model="services"
+							:disabled="firstInterview"
 						/>
 						Learning Therapy (Terapia de aprendizaje)
 					</div>
@@ -326,6 +334,7 @@
 							type="checkbox"
 							value="Independent living training service"
 							v-model="services"
+							:disabled="firstInterview"
 						/>
 						Independent Living Training Service (Entrenamiento para
 						la vida independiente)
@@ -335,6 +344,7 @@
 							type="checkbox"
 							value="Social skills therapy"
 							v-model="services"
+							:disabled="firstInterview"
 						/>
 						Social Skills Therapy (Terapia de habilidades sociales)
 					</div>
@@ -345,6 +355,7 @@
 						type="checkbox"
 						value="Evaluation appointment"
 						v-model="services"
+						:disabled="firstInterview"
 					/>
 					Evaluation appointment (Cita de evaluación)
 				</div>
@@ -354,6 +365,7 @@
 						type="checkbox"
 						value="Diagnostic tests"
 						v-model="services"
+						:disabled="firstInterview"
 					/>
 					Diagnostic Tests application (Aplicación de pruebas
 					diagnósticas)
@@ -364,6 +376,7 @@
 						type="checkbox"
 						value="Delivery diagnostic report"
 						v-model="services"
+						:disabled="firstInterview"
 					/>
 					Delivery of diagnostic test report (Entrega de informe de
 					pruebas diagnósticas)
@@ -374,6 +387,7 @@
 						type="checkbox"
 						value="Therapy program evaluation"
 						v-model="services"
+						:disabled="firstInterview"
 					/>
 					Therapy Program Evaluation (Evaluación de Programa
 					terapéutico)
@@ -384,6 +398,7 @@
 						type="checkbox"
 						value="Psychological consultation"
 						v-model="services"
+						:disabled="firstInterview"
 					/>
 					Psychological consultation (Consulta psicológica)
 				</div>
@@ -393,13 +408,14 @@
 						type="checkbox"
 						value="Sexuality consultation"
 						v-model="services"
+						:disabled="firstInterview"
 					/>
 					Sexuality Consultation for Young People with ASD (Consulta
 					Sexualidad para Jóvenes con TEA)
 				</div>
 
 				<div class="flex flex-row gap-x-[10px]">
-					<input type="checkbox" value="Other" v-model="services" />
+					<input type="checkbox" value="Other" v-model="services" :disabled="firstInterview" />
 					Other (we are planning to add other services like family
 					therapy, and so on)
 				</div>
@@ -552,10 +568,12 @@
 
 <script setup lang="ts">
 import { ref, reactive } from "vue";
-import { useState, useRouter } from "nuxt/app";
+import { useState, useRouter, useFetch } from "nuxt/app";
+import { computed } from 'vue'
 
 const userId = useState("userId");
 const loggedin = useState("loggedin");
+const firstInterview = computed(() => services.value.includes("First interview"));
 
 const firstName = ref("");
 const middleName = ref("");
@@ -685,9 +703,9 @@ async function sendRequest() {
 		} else {
 			errors.domRepId = "";
 		}
-
+		console.log("reached try loop")
 		try {
-			const res = await $fetch("/api/sendRequest/form", {
+			const res = await useFetch("/api/sendRequest/form", {
 				method: "POST",
 				body: {
 					firstName: firstName.value,
@@ -701,7 +719,7 @@ async function sendRequest() {
 				},
 			});
 
-			if (res.status == "success") {
+			if (res.status.value == "success") {
 				alert("Request sent successfully!");
 			} else {
 				alert("Failed to send request.");
@@ -714,7 +732,7 @@ async function sendRequest() {
 		router.push("/login");
 	} else {
 		try {
-			const res = await $fetch("/api/sendRequest/form", {
+			const res = await useFetch("/api/sendRequest/form", {
 				method: "POST",
 				body: {
 					services: services.value.length ? services.value : [],
@@ -722,7 +740,7 @@ async function sendRequest() {
 				},
 			});
 
-			if (res.status == "success") {
+			if (res.status.value == "success") {
 				alert("Request sent successfully!");
 			} else {
 				alert("Failed to send request.");

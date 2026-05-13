@@ -25,11 +25,15 @@ export default defineEventHandler(async (event) => {
 					diagnosed: true,
 					User: {
 						select: {
-							id: true,
-							fName: true,
-							lName: true,
 							dob: true,
 							gender: true,
+							User: {
+								select: {
+									id: true,
+									fName: true,
+									lName: true,
+								},
+							},
 						},
 					},
 				},

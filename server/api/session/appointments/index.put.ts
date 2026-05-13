@@ -4,7 +4,11 @@ import { prisma } from "~/server/utils/prisma";
 type AppointmentRequestUpdateDelegate = {
 	update: (args: {
 		where: { id: string };
-		data: { Evaluator: { connect: { id: string } }; scheduledDate?: Date };
+		data: {
+			Evaluator: { connect: { id: string } };
+			scheduledDate?: Date;
+			assigned: boolean;
+		};
 	}) => Promise<unknown>;
 };
 
@@ -58,8 +62,10 @@ async function assignEvaluator(
 	const data: {
 		Evaluator: { connect: { id: string } };
 		scheduledDate?: Date;
+		assigned: boolean;
 	} = {
 		Evaluator: { connect: { id: evaluatorId } },
+		assigned: true,
 	};
 
 	if (scheduledDate) {

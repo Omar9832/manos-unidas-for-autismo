@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
 	}
 
 	return await prisma.appointmentRequest.findMany({
-		where: { evaluatorId: userId },
+		where: { evaluatorId: userId, status: "PENDING" },
 		select: {
 			id: true,
 			firstName: true,

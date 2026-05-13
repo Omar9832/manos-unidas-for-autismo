@@ -1,6 +1,12 @@
 <template>
 	<div class="font-sc-encode p-4">
-		<button type="button" class="mb-4 inline-flex items-center text-sm text-gray-600 hover:text-gray-900" @click="$router.back()">← Back</button>
+		<button
+			type="button"
+			class="mb-4 inline-flex items-center text-sm text-gray-600 hover:text-gray-900"
+			@click="$router.back()"
+		>
+			← Back
+		</button>
 		<!-- Header -->
 		<div class="mb-2">
 			<h1 class="font-cormorant-garamond text-2xl font-bold">
@@ -25,6 +31,7 @@
 					<th class="px-4 py-2 text-left">Email</th>
 					<th class="px-4 py-2 text-left">Phone</th>
 					<th class="px-4 py-2 text-left">Service Type</th>
+					<th class="px-4 py-2 text-left">Actions</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -47,9 +54,19 @@
 					<td class="px-4 py-2">
 						{{ appointment.serviceType || "—" }}
 					</td>
+					<td class="px-4 py-2">
+						<button
+							type="button"
+							:disabled="deleting[appointment.id]"
+							class="rounded bg-red-600 px-3 py-1 text-xs text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-gray-400"
+							@click.stop="deleteAppointment(appointment.id)"
+						>
+							Delete
+						</button>
+					</td>
 				</tr>
 				<tr v-if="!appointmentRequests.length" class="border-t">
-					<td colspan="4" class="px-4 py-2 text-center">
+					<td colspan="5" class="px-4 py-2 text-center">
 						No appointment requests found.
 					</td>
 				</tr>
@@ -64,7 +81,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed, reactive, ref } from "vue";
 import AssignModal from "./assignModal.vue";
 import RefreshButton from "./refreshButton.vue";
 import { useFetch, useCookie } from "nuxt/app";
@@ -90,10 +107,10 @@ const {
 } = access.value?.[AccessPermission.USER_SERVICE]
 	? useFetch<Appointment[]>("/api/session/appointments")
 	: {
-		data: ref([]),
-		error: ref("User not authorized to view appointment requests"),
-		refresh: async () => {},
-	};
+			data: ref([]),
+			error: ref("User not authorized to view appointment requests"),
+			refresh: async () => {},
+		};
 
 const appointmentRequests = computed(() => appointmentData?.value ?? []);
 const isAssignModalOpen = ref(false);
@@ -112,5 +129,22 @@ async function handleAppointmentAssigned() {
 
 async function refreshAppointments() {
 	await refreshAppointmentData();
+}
+
+const deleting = reactive<Record<string, boolean>>({});
+
+async function deleteAppointment(id: string) {
+	if (!confirm("Delete this appointment request? This cannot be undone."))
+		return;
+	deleting[id] = true;
+	try {
+		await $fetch(`/api/session/appointments/${id}`, { method: "DELETE" });
+		await refreshAppointmentData();
+	} catch (err) {
+		console.error(err);
+		alert("Failed to delete appointment request.");
+	} finally {
+		deleting[id] = false;
+	}
 }
 </script>

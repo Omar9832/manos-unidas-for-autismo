@@ -1,6 +1,12 @@
 <template>
 	<div>
-		<button type="button" class="mb-4 inline-flex items-center text-sm text-gray-600 hover:text-gray-900 ml-4" @click="$router.back()">← Back</button>
+		<button
+			type="button"
+			class="mb-4 ml-4 inline-flex items-center text-sm text-gray-600 hover:text-gray-900"
+			@click="$router.back()"
+		>
+			← Back
+		</button>
 		<DashboardButtonGrid :buttons="therapistButtons" />
 	</div>
 </template>
@@ -15,6 +21,11 @@ const therapistButtons = [
 		path: "/scheduleView",
 		icon: Calendar,
 		label: "VIEW SCHEDULE",
+	},
+	{
+		path: "/myTherapistAppointments",
+		icon: Calendar,
+		label: "MY APPOINTMENTS",
 	},
 	{
 		path: "/therapistAvailability",

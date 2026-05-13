@@ -11,6 +11,7 @@ export default defineEventHandler(async (event) => {
 
 	const where: Record<string, unknown> = {
 		scheduledDate: { not: null },
+		status: "PENDING",
 	};
 	if (isEvaluator && !isAdmin && !isUserService && userId) {
 		where.evaluatorId = userId;
@@ -25,6 +26,14 @@ export default defineEventHandler(async (event) => {
 					User: {
 						include: {
 							User: true,
+						},
+					},
+					TherapistReferrals: {
+						orderBy: { submittedAt: "desc" },
+						take: 1,
+						select: {
+							therapistType: true,
+							therapyRecommendation: true,
 						},
 					},
 				},
@@ -50,13 +59,16 @@ export default defineEventHandler(async (event) => {
 			if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) age -= 1;
 		}
 
+		const latestReferral = linkedPatient?.TherapistReferrals?.[0] ?? null;
+
 		return {
 			id: r.id,
 			scheduledDate: r.scheduledDate,
 			services: r.services,
 			createdAt: r.createdAt,
-			therapistType: null,
-			therapyRecommendation: null,
+			therapistType: latestReferral?.therapistType ?? null,
+			therapyRecommendation:
+				latestReferral?.therapyRecommendation ?? null,
 			therapist: null,
 			patient: {
 				id: linkedPatient?.id ?? null,

@@ -30,8 +30,8 @@
 			<table class="w-full table-auto border-collapse">
 				<thead class="bg-gray-100">
 					<tr>
-						<th class="w-1/5 px-4 py-2 text-left">Patient ID</th>
-						<th class="w-1/5 px-4 py-2 text-left">Evaluator ID</th>
+						<th class="w-1/5 px-4 py-2 text-left">Patient</th>
+						<th class="w-1/5 px-4 py-2 text-left">Evaluator</th>
 						<th class="w-1/5 px-4 py-2 text-left">
 							Therapist Type
 						</th>
@@ -50,11 +50,19 @@
 					>
 						<td class="px-4 py-2">
 							<span class="text-blue-600 hover:underline">
-								{{ referral.patientId }}
+								{{ referral.Patient?.User?.User?.fName }}
+								{{ referral.Patient?.User?.User?.lName }} ({{
+									referral.patientId
+								}})
 							</span>
 						</td>
 						<td class="px-4 py-2">
-							{{ referral.evaluatorId || "—" }}
+							{{ referral.Evaluator?.fName }}
+							{{
+								referral.Evaluator?.lName ||
+								referral.evaluatorId ||
+								"—"
+							}}
 						</td>
 						<td class="px-4 py-2">
 							{{ referral.therapistType || "—" }}
@@ -100,6 +108,18 @@ interface TherapistReferralRequest {
 	therapyRecommendation: string;
 	therapistType: string;
 	submittedAt: string;
+	Patient?: {
+		User?: {
+			User?: {
+				fName: string;
+				lName: string;
+			};
+		};
+	};
+	Evaluator?: {
+		fName: string;
+		lName: string;
+	};
 }
 
 const {

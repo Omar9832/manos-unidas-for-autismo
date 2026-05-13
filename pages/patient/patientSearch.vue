@@ -66,14 +66,32 @@
 						{{ ref.patient.gender ?? "—" }}
 					</td>
 					<td v-if="isEvaluator" class="px-4 py-2">
+						<div
+							v-if="ref.therapistType"
+							class="mb-1 text-sm text-gray-700"
+						>
+							Referred Therapy Type:
+							<span class="font-medium">{{
+								ref.therapistType
+							}}</span>
+						</div>
 						<div class="flex items-center gap-2">
-							<input
+							<select
 								v-model="referralInputs[ref.id]"
-								type="text"
-								placeholder="Therapist type..."
 								class="flex-1 rounded border border-gray-300 px-2 py-1 text-sm focus:outline-none"
 								@click.stop
-							/>
+							>
+								<option value="" disabled>
+									Select therapy type...
+								</option>
+								<option
+									v-for="label in Object.values(therapyTypes)"
+									:key="label"
+									:value="label"
+								>
+									{{ label }}
+								</option>
+							</select>
 							<button
 								type="button"
 								:disabled="
@@ -84,7 +102,11 @@
 								@click.stop="submitReferral(ref)"
 							>
 								{{
-									referralSubmitting[ref.id] ? "..." : "Refer"
+									referralSubmitting[ref.id]
+										? "..."
+										: ref.therapistType
+											? "Change"
+											: "Refer"
 								}}
 							</button>
 						</div>
@@ -134,6 +156,7 @@ import { ref, computed, reactive } from "vue";
 import { Search } from "lucide-vue-next";
 import PatientModal from "~/components/therapy/PatientModal.vue";
 import { AccessPermission } from "~/types/permissions";
+import { therapyTypes } from "~/composables/therapy/therapyData";
 
 /* AUTH */
 const { userId } = useAuthState();
@@ -150,7 +173,9 @@ const is_clicked = ref(false);
 const selectedItem = ref<any>(null);
 
 /* FETCH REFERRALS (THIS IS THE ONLY DATA SOURCE YOU NEED) */
-const { data: referrals } = await useFetch("/api/session/referrals");
+const { data: referrals, refresh: refreshReferrals } = await useFetch(
+	"/api/session/referrals"
+);
 
 /* SEARCH FILTER */
 const filteredReferrals = computed(() => {
@@ -184,6 +209,7 @@ async function submitReferral(ref: any) {
 		if (ref.patient.id) body.patientId = ref.patient.id;
 		await $fetch("/api/therapistReferral", { method: "POST", body });
 		referralInputs[ref.id] = "";
+		await refreshReferrals();
 		alert("Referral submitted.");
 	} catch (err) {
 		console.error(err);

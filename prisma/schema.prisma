@@ -82,6 +82,7 @@ model Session {
   maxAttendance Int              @default(1)
   typeId        String
   therapistId   String
+  status        AppointmentStatus @default(PENDING)
   Therapist     User             @relation(fields: [therapistId], references: [id])
   Type          SessionType      @relation(fields: [typeId], references: [id])
   Patients      SessionPatient[]
@@ -252,6 +253,12 @@ enum Status {
   COMPLETED
 }
 
+enum AppointmentStatus {
+  PENDING
+  COMPLETED
+  CANCELED
+}
+
 enum ServiceType {
   EVALUATION
   THERAPY
@@ -272,6 +279,8 @@ model AppointmentRequest {
 
   services   String // store selected services as JSON or CSV
   scheduledDate DateTime?
+  status        AppointmentStatus @default(PENDING)
+  assigned      Boolean           @default(false)
 
   patientId String?
   Patient   Patient? @relation(fields: [patientId], references: [id], onDelete: Cascade)

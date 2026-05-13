@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { Gender, ContactType } from "@prisma/client";
+import pkg from "@prisma/client";
+const { Gender, ContactType } = pkg;
 
 /** Fields shared between contact form creation and patient profile update */
 export const patientBaseSchema = z.object({

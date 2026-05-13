@@ -1,0 +1,16 @@
+@@ -50,13 +50,13 @@
+ 					>
+ 						<td class="px-4 py-2">
+ 							<span class="text-blue-600 hover:underline">
+-								{{ referral.patientId }}
++								{{ referral.Patient?.User?.User?.fName }} {{ referral.Patient?.User?.User?.lName }} ({{ referral.patientId }})
+ 							</span>
+ 						</td>
+ 						<td class="px-4 py-2">
+-							{{ referral.evaluatorId || "—" }}
++							{{ referral.Evaluator?.fName }} {{ referral.Evaluator?.lName || referral.evaluatorId || "—" }}
+ 						</td>
+ 						<td class="px-4 py-2">
+ 							{{ referral.therapistType || "—" }}
+ 						</td>
+ 

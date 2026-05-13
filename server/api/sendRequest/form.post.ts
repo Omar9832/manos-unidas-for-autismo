@@ -2,6 +2,7 @@ import { getCookie, defineEventHandler, readBody, createError } from "h3";
 import { prisma } from "../../utils/prisma";
 
 export default defineEventHandler(async (event) => {
+	console.log('heheheh')
 	const body = await readBody(event);
 	const isLoggedIn = !body.firstName;
 	console.log("wooooo");
